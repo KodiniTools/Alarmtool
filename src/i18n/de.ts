@@ -135,6 +135,8 @@ export default {
   osc_paste: 'Einstellungen einfügen',
   osc_pattern: 'Pattern',
   osc_pattern_help: 'Kommagetrennt: Zeit in ms für (an, aus, an, aus, ...)',
+  osc_pattern_invalid:
+    'Ungültiges Muster: Bitte eine gerade Anzahl positiver Zahlen eingeben, z. B. 500,200. Bis dahin gilt 1500,300.',
   osc_disabled_label: 'Deaktiviert',
   osc_editor_placeholder: 'Wähle einen Oszillator aus der Liste',
   osc_adsr_section: 'Hüllkurve & Muster',
@@ -159,6 +161,7 @@ export default {
   rec_channels_stereo: 'Stereo (2 Kanäle)',
   rec_channels_mono: 'Mono (1 Kanal)',
   rec_start: 'Aufnahme starten',
+  rec_stop: 'Aufnahme beenden',
   rec_download: 'Download',
   rec_dismiss: 'Abbrechen',
   rec_running: 'Aufnahme läuft:',
@@ -167,7 +170,7 @@ export default {
   rec_convert_label: 'Umwandeln in:',
   rec_converting: 'Konvertierung läuft...',
   rec_help:
-    'Erst den Alarm starten, dann Aufnahme; nach der gewählten Dauer wird ein Download-Link angezeigt.',
+    'Erst den Alarm starten, dann Aufnahme; nach der gewählten Dauer oder mit „Aufnahme beenden“ wird ein Download-Link angezeigt.',
 
   // Settings
   settings_save: 'Speichern',

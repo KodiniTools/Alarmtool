@@ -17,12 +17,30 @@ export function toShape(waveType: string): WaveShape {
   return (SHAPES as readonly string[]).includes(waveType) ? (waveType as WaveShape) : 'sine'
 }
 
-/** Musterschritte in ms wie bei der Wiedergabe; ungültige Muster ergeben 1500,300. */
-export function parsePatternSteps(pattern: string | null | undefined): number[] {
-  const numbers = String(pattern ?? '')
+/** Positive Zahlen eines Musters; unlesbare oder nicht positive Teile entfallen. */
+function patternNumbers(pattern: string | null | undefined): number[] {
+  return String(pattern ?? '')
     .split(',')
     .map((x) => parseFloat(x.trim()))
     .filter((n) => !isNaN(n) && n > 0)
+}
+
+/**
+ * true, wenn das Muster so gilt, wie es dasteht: nur positive Zahlen, durch Komma
+ * getrennt, gerade Anzahl (mindestens zwei). Sonst spielt die Wiedergabe 1500,300.
+ */
+export function isValidPattern(pattern: string | null | undefined): boolean {
+  const parts = String(pattern ?? '').split(',')
+  return (
+    parts.length >= 2 &&
+    parts.length % 2 === 0 &&
+    parts.every((x) => /^\s*\d+(\.\d+)?\s*$/.test(x) && parseFloat(x) > 0)
+  )
+}
+
+/** Musterschritte in ms wie bei der Wiedergabe; ungültige Muster ergeben 1500,300. */
+export function parsePatternSteps(pattern: string | null | undefined): number[] {
+  const numbers = patternNumbers(pattern)
   return numbers.length >= 2 && numbers.length % 2 === 0 ? numbers : [...FALLBACK_PATTERN]
 }
 

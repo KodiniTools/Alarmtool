@@ -136,6 +136,8 @@ export default {
   osc_paste: 'Paste settings',
   osc_pattern: 'Pattern',
   osc_pattern_help: 'Comma-separated: time in ms for (on, off, on, off, ...)',
+  osc_pattern_invalid:
+    'Invalid pattern: please enter an even number of positive numbers, e.g. 500,200. Until then 1500,300 is used.',
   osc_disabled_label: 'Disabled',
   osc_editor_placeholder: 'Select an oscillator from the list',
   osc_adsr_section: 'Envelope & Pattern',
@@ -160,6 +162,7 @@ export default {
   rec_channels_stereo: 'Stereo (2 channels)',
   rec_channels_mono: 'Mono (1 channel)',
   rec_start: 'Start Recording',
+  rec_stop: 'Stop Recording',
   rec_download: 'Download',
   rec_dismiss: 'Dismiss',
   rec_running: 'Recording in progress:',
@@ -168,7 +171,7 @@ export default {
   rec_convert_label: 'Convert to:',
   rec_converting: 'Converting...',
   rec_help:
-    'Start the alarm first, then start recording; after the selected duration, a download link will appear.',
+    'Start the alarm first, then start recording; after the selected duration or with “Stop Recording”, a download link will appear.',
 
   // Settings
   settings_save: 'Save',

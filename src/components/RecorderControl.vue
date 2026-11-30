@@ -46,13 +46,13 @@
             <i class="fas fa-record-vinyl"></i> {{ t('rec_start') }}
           </UiButton>
 
-          <!-- Download Link -->
-          <UiButton
-            v-if="showDownload"
-            :href="downloadUrl"
-            :download="downloadFilename"
-            @click="handleDownload"
-          >
+          <!-- End a running recording early; the file recorded so far is offered -->
+          <UiButton v-if="store.isRecording" variant="danger" @click="finishRecording">
+            <i class="fas fa-stop" aria-hidden="true"></i> {{ t('rec_stop') }}
+          </UiButton>
+
+          <!-- Download Link (stays until dismissed or a new recording starts) -->
+          <UiButton v-if="showDownload" :href="downloadUrl" :download="downloadFilename">
             <i class="fas fa-download"></i> {{ t('rec_download') }}
           </UiButton>
 
@@ -89,7 +89,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, computed, useTemplateRef } from 'vue'
+  import { ref, computed, useTemplateRef, watch } from 'vue'
   import { useAlarmStore } from '@/stores/alarmStore'
   import { useRecorder } from '@/composables/useRecorder'
   import { useToast } from '@/composables/useToast'
@@ -102,6 +102,7 @@
   const store = useAlarmStore()
   const {
     startRecording,
+    finishRecording,
     downloadUrl,
     downloadFilename,
     showDownload,
@@ -130,6 +131,8 @@
 
   function handleStartRecording() {
     if (!canStartRecording.value) return
+    // A new recording replaces the previous one and its conversion
+    converter.value?.reset()
     startRecording(
       selectedDuration.value,
       selectedFormat.value,
@@ -137,12 +140,14 @@
     )
   }
 
-  function handleDownload() {
-    // Reset download link after short delay to allow download to start
-    setTimeout(() => {
-      resetDownload()
-    }, 100)
-  }
+  // Stopping the alarm (Stop button, Esc) also ends a running recording, so the
+  // file does not continue with silence until the chosen duration.
+  watch(
+    () => store.isAlarmRunning,
+    (running) => {
+      if (!running && store.isRecording) finishRecording()
+    }
+  )
 
   function handleDismiss() {
     converter.value?.reset()

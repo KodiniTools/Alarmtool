@@ -619,3 +619,8 @@
     display: none;
   }
 }
+
+/* Hinweis bei ungültigem Muster (Pattern) */
+.osc-pattern-invalid {
+  color: var(--ds-warning);
+}

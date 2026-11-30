@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   envelopeAt,
   envelopeSamples,
+  isValidPattern,
   mixSamples,
   parsePatternSteps,
   rhythmWindowMs,
@@ -122,5 +123,17 @@ describe('envelopeAt', () => {
     expect(envelopeAt(o, 600 * 7 + 50)).toBeCloseTo(envelopeAt(o, 650))
     expect(envelopeAt(osc({ enabled: false }), 100)).toBe(0)
     expect(envelopeAt(o, -1)).toBe(0)
+  })
+})
+
+describe('isValidPattern (B9)', () => {
+  it('erkennt Muster, die die Wiedergabe unverändert übernimmt', () => {
+    expect(isValidPattern('500,200')).toBe(true)
+    expect(isValidPattern(' 150, 100,150 ,600 ')).toBe(true)
+    expect(isValidPattern('500')).toBe(false)
+    expect(isValidPattern('500,200,100')).toBe(false)
+    expect(isValidPattern('500,abc')).toBe(false)
+    expect(isValidPattern('500,0')).toBe(false)
+    expect(isValidPattern('')).toBe(false)
   })
 })

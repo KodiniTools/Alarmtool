@@ -93,6 +93,18 @@ export function useRecorder() {
     store.remainingTime = 0
   }
 
+  /**
+   * Ends a running recording before the chosen duration. The recorder's onstop
+   * handler then offers the file recorded so far and stops the alarm.
+   */
+  function finishRecording() {
+    if (mediaRecorder.value?.state !== 'recording') return
+    timer.clear()
+    store.isRecording = false
+    store.remainingTime = 0
+    mediaRecorder.value.stop()
+  }
+
   function handleError(error: Error) {
     stopRecording()
     const key =
@@ -115,6 +127,7 @@ export function useRecorder() {
 
   return {
     startRecording,
+    finishRecording,
     stopRecording,
     cleanup,
     formatTime: download.formatTime,

@@ -52,7 +52,8 @@ export const DEFAULT_FILTER: Readonly<FilterSettings> = Object.freeze({
  */
 export interface SoundSettings {
   globalFilter?: Partial<FilterSettings>
-  oscillators?: Partial<OscParams>[]
+  /** `enabled` fehlt in Presets und in Dateien vor der Ein/Aus-Speicherung */
+  oscillators?: (Partial<OscParams> & { enabled?: boolean })[]
 }
 
 /** Sound parameters of an oscillator (everything except `id` / `enabled`). */
