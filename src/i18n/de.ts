@@ -84,7 +84,7 @@ export default {
   filter_highpass: 'Hochpass',
   filter_bandpass: 'Bandpass',
   filter_notch: 'Notch',
-  filter_inactive_info: 'Wähle einen Filtertyp, um die Klangfarbe anzupassen',
+  filter_inactive_info: 'Wählen Sie einen Filtertyp, um die Klangfarbe anzupassen',
   // Dynamic filter labels
   filter_freq_cutoff: 'Grenzfrequenz (Hz)',
   filter_freq_center: 'Mittenfrequenz (Hz)',
@@ -138,7 +138,7 @@ export default {
   osc_pattern_invalid:
     'Ungültiges Muster: Bitte eine gerade Anzahl positiver Zahlen eingeben, z. B. 500,200. Bis dahin gilt 1500,300.',
   osc_disabled_label: 'Deaktiviert',
-  osc_editor_placeholder: 'Wähle einen Oszillator aus der Liste',
+  osc_editor_placeholder: 'Wählen Sie einen Oszillator aus der Liste',
   osc_adsr_section: 'Hüllkurve & Muster',
   osc_section_basics: 'Grundparameter',
   osc_active_suffix: 'aktiv',
@@ -146,7 +146,7 @@ export default {
   // Recording
   rec_title: 'Live aufnehmen (MediaRecorder)',
   rec_duration: 'Dauer:',
-  rec_select: '-- Wähle eine Dauer --',
+  rec_select: '-- Dauer wählen --',
   rec_30sec: '30 Sekunden',
   rec_1min: '1 Minute',
   rec_2min: '2 Minuten',
@@ -166,7 +166,7 @@ export default {
   rec_dismiss: 'Abbrechen',
   rec_running: 'Aufnahme läuft:',
   rec_remaining: 'verbleibend',
-  rec_success: 'Aufnahme fertig! Klicke auf Download.',
+  rec_success: 'Aufnahme fertig! Klicken Sie auf Download.',
   rec_convert_label: 'Umwandeln in:',
   rec_converting: 'Konvertierung läuft...',
   rec_help:
@@ -209,10 +209,10 @@ export default {
     'Das Alarm-Tool ist eine webbasierte Anwendung zur Erzeugung komplexer Audiosignale mit 12 individuell konfigurierbaren Oszillatoren.',
   faq_q2: 'Wie starte ich einen Alarm?',
   faq_a2:
-    "Konfiguriere die Oszillatoren nach deinen Wünschen und klicke auf 'Alarm starten'. Die Töne werden sofort abgespielt.",
+    'Stellen Sie die Oszillatoren ein oder wählen Sie ein Preset und klicken Sie in der Player-Leiste unten auf Abspielen (▶) oder drücken Sie die Leertaste. Die Töne werden sofort abgespielt.',
   faq_q3: 'Kann ich meine Einstellungen speichern?',
   faq_a3:
-    "Ja! Nutze die Buttons 'Einstellungen speichern' und 'Einstellungen laden' um deine Konfiguration zu sichern.",
+    'Ja. Unter „Speicheroptionen“ sichern „Speichern“ und „Laden“ Ihren Klang im Browser, „Exportieren“ und „Importieren“ als JSON-Datei.',
   faq_q4: 'Welche Browser werden unterstützt?',
   faq_a4:
     'Alle modernen Browser mit Web Audio API Support: Chrome, Firefox, Safari, Edge (aktuelle Versionen).',
@@ -224,7 +224,7 @@ export default {
     'Der globale Filter verändert das Frequenzspektrum aller Oszillatoren gleichzeitig. Tiefpass dämpft hohe Frequenzen, Hochpass dämpft tiefe.',
   faq_q7: 'Kann ich Aufnahmen exportieren?',
   faq_a7:
-    'Ja, mit dem Recording-Tab kannst du deine Alarme aufnehmen und als Audio-Datei herunterladen.',
+    'Ja. Im Reiter „Aufnahme“ nehmen Sie den laufenden Alarm 30 Sekunden bis 5 Minuten lang auf, laden ihn herunter und wandeln ihn bei Bedarf in MP3 oder WAV um.',
   faq_q8: 'Was bedeutet Attack, Decay, Sustain und Release?',
   faq_a8:
     'ADSR beschreibt die Hüllkurve eines Tons: Attack = Anstiegszeit zum Spitzenwert, Decay = Abklingzeit zum Sustain-Pegel, Sustain = Haltepegel während der Ton aktiv ist, Release = Ausklingzeit nach dem Abschalten.',
@@ -233,7 +233,7 @@ export default {
     "Pattern definieren Rhythmen als Zahlenfolge: an-Zeit, aus-Zeit, an-Zeit, aus-Zeit... (z.B. '500,200' für 500ms an, 200ms aus).",
   faq_q10: 'Ist das Tool kostenlos?',
   faq_a10:
-    'Ja, das Alarm-Tool ist vollständig kostenlos und Open Source. Du kannst es frei nutzen und anpassen.',
+    'Ja, das Alarm-Tool ist vollständig kostenlos und Open Source. Sie können es frei nutzen und anpassen.',
 
   // Toast Messages - Settings
   toast_settings_saved: 'Einstellungen erfolgreich gespeichert.',
@@ -245,7 +245,7 @@ export default {
   toast_settings_export_error: 'Fehler beim Exportieren der Einstellungen.',
   toast_settings_imported: 'Einstellungen erfolgreich importiert.',
   toast_settings_import_error:
-    'Import fehlgeschlagen. Bitte stelle sicher, dass die JSON-Datei korrekt ist.',
+    'Import fehlgeschlagen. Bitte stellen Sie sicher, dass die JSON-Datei korrekt ist.',
 
   // Toast Messages - Player
   toast_alarm_started: 'Alarm gestartet. Leertaste = Pause, Esc = Stop.',
@@ -255,22 +255,23 @@ export default {
   toast_alarm_stopped: 'Alarm gestoppt.',
   toast_mute_on: 'Ton stummgeschaltet.',
   toast_mute_off: 'Ton wieder aktiviert.',
-  toast_loop_on: 'Loop an: Der Alarm wiederholt sich, bis du ihn stoppst.',
+  toast_loop_on: 'Loop an: Der Alarm wiederholt sich, bis Sie ihn stoppen.',
   toast_loop_off: 'Loop aus: Der Alarm endet nach einem Durchlauf.',
 
   // Toast Messages - Recording
-  toast_rec_no_alarm: 'Bitte starte zuerst den Alarm, bevor du eine Aufnahme beginnst.',
-  toast_rec_no_duration: 'Bitte wähle eine gültige Aufnahmedauer.',
+  toast_rec_no_alarm: 'Bitte starten Sie zuerst den Alarm, bevor Sie eine Aufnahme beginnen.',
+  toast_rec_no_duration: 'Bitte wählen Sie eine gültige Aufnahmedauer.',
   toast_rec_start_error: 'Fehler beim Starten der Aufnahme.',
   toast_rec_file_error: 'Fehler beim Erstellen der Aufnahme-Datei.',
-  toast_rec_error_not_supported: 'Dein Browser unterstützt diese Aufnahmefunktion nicht.',
+  toast_rec_error_not_supported: 'Ihr Browser unterstützt diese Aufnahmefunktion nicht.',
   toast_rec_error_security: 'Sicherheitsfehler: Aufnahme nicht erlaubt.',
   toast_rec_error_invalid_state: 'Aufnahme befindet sich in einem ungültigen Zustand.',
   toast_rec_error_generic: 'Aufnahme-Fehler aufgetreten.',
-  toast_rec_complete: 'Aufnahme abgeschlossen! Klicke auf Download, um die Datei zu speichern.',
-  toast_convert_complete: 'Konvertierung abgeschlossen! Klicke auf Download.',
+  toast_rec_complete:
+    'Aufnahme abgeschlossen! Klicken Sie auf Download, um die Datei zu speichern.',
+  toast_convert_complete: 'Konvertierung abgeschlossen! Klicken Sie auf Download.',
   toast_convert_error:
-    'Fehler bei der Konvertierung. Dein Browser unterstützt dieses Format möglicherweise nicht.',
+    'Fehler bei der Konvertierung. Ihr Browser unterstützt dieses Format möglicherweise nicht.',
   toast_rec_dismissed: 'Aufnahme verworfen.',
 
   // Preset Play (via sticky player)
@@ -283,18 +284,20 @@ export default {
   // Hearing-safety warning
   hearing_warning_title: 'Gehörschutz-Hinweis',
   hearing_warning_text:
-    'Diese Alarmtöne können sehr laut sein und bei hoher Lautstärke das Gehör schädigen. Reduziere die Lautstärke, bevor du abspielst — besonders mit Kopfhörern.',
+    'Diese Alarmtöne können sehr laut sein und bei hoher Lautstärke das Gehör schädigen. Reduzieren Sie die Lautstärke, bevor Sie abspielen — besonders mit Kopfhörern.',
   hearing_warning_dismiss: 'Verstanden',
 
   // Preset Reset
   preset_active_label: 'Aktives Preset',
   preset_reset: 'Zurücksetzen',
-  preset_reset_title: 'Preset entfernen und Oszillatoren auf Grundeinstellungen zurücksetzen',
+  preset_reset_title: 'Filter und Oszillatoren auf Grundeinstellungen zurücksetzen',
+  preset_none_label: 'Kein Preset aktiv',
 
   // Toast Messages - Presets
   toast_preset_loaded: 'Preset geladen.',
   toast_preset_load_error: 'Fehler beim Laden des Presets.',
   toast_preset_reset: 'Preset entfernt. Oszillatoren auf Grundeinstellungen zurückgesetzt.',
+  toast_defaults_reset: 'Filter und Oszillatoren auf Grundeinstellungen zurückgesetzt.',
 
   // Toast Messages - Undo/Redo
   toast_undo: 'Rückgängig:',
@@ -355,14 +358,14 @@ export default {
   lp_step2_desc: 'Wellenform, Frequenz, Hüllkurve und Muster einstellen und sofort anhören.',
   lp_step3_title: 'Speichern',
   lp_step3_desc: 'Aufnehmen und als Datei herunterladen, zum Beispiel als Klingel- oder Weckton.',
-  lp_final_title: 'Bereit für deinen Alarmton?',
+  lp_final_title: 'Bereit für Ihren Alarmton?',
   lp_final_desc: 'Das Tool öffnet sich direkt im Browser. Keine Installation, kein Konto.',
 
   // Live-Vorschau der Oszillatoren
   scope_title: 'Live-Vorschau',
   scope_live: 'Wiedergabe',
   scope_empty:
-    'Kein Oszillator aktiv. Schalte in der Auswahl einen Oszillator ein, um die Vorschau zu sehen.',
+    'Kein Oszillator aktiv. Schalten Sie in der Auswahl einen Oszillator ein, um die Vorschau zu sehen.',
   scope_mix: 'Summe',
   tab_home: 'Start',
   tab_home_title: 'Zur Startseite des Alarmtools',

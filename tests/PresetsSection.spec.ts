@@ -59,4 +59,16 @@ describe('PresetsSection – Bearbeiten und Aufnehmen', () => {
     expect(store.activePresetKey).toBe(first.nameKey)
     expect(w.emitted('navigate')).toEqual([['recording']])
   })
+
+  it('bietet Zurücksetzen auch ohne geladenes Preset an (B12)', async () => {
+    const store = useAlarmStore()
+    store.updateOscillator(0, { frequency: 999 })
+    store.updateOscillator(5, { enabled: true })
+    const w = mount(PresetsSection)
+    expect(w.find('.preset-active-banner').text()).toContain('Kein Preset aktiv')
+
+    await w.find('.preset-reset-btn').trigger('click')
+    expect(store.oscillators[0]!.frequency).toBe(440)
+    expect(store.oscillators[5]!.enabled).toBe(false)
+  })
 })

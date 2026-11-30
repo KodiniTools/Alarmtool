@@ -78,7 +78,7 @@
         :offer-conversion="showDownload"
         :recorded-blob="recordedBlob"
         :base-filename="downloadFilename"
-        :mono="selectedChannelMode === 'mono'"
+        :mono="recordedMono"
       />
 
       <RecordingProgress :duration-ms="selectedDuration" />
@@ -124,6 +124,9 @@
 
   // Channel mode: stereo or mono
   const selectedChannelMode = ref('mono')
+  // Channel mode the current recording was made with; conversion follows it,
+  // not a selection changed afterwards
+  const recordedMono = ref(true)
 
   const canStartRecording = computed(() => {
     return selectedDuration.value && store.isAlarmRunning && !store.isRecording
@@ -133,11 +136,8 @@
     if (!canStartRecording.value) return
     // A new recording replaces the previous one and its conversion
     converter.value?.reset()
-    startRecording(
-      selectedDuration.value,
-      selectedFormat.value,
-      selectedChannelMode.value === 'mono'
-    )
+    recordedMono.value = selectedChannelMode.value === 'mono'
+    startRecording(selectedDuration.value, selectedFormat.value, recordedMono.value)
   }
 
   // Stopping the alarm (Stop button, Esc) also ends a running recording, so the

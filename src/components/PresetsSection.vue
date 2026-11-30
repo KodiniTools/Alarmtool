@@ -3,13 +3,14 @@
     <h2>{{ t('presets_title') }}</h2>
     <p class="presets-intro">{{ t('presets_intro') }}</p>
 
-    <!-- Active Preset Banner -->
-    <div v-if="activePreset" class="preset-active-banner">
+    <!-- Active preset and reset to defaults (always offered) -->
+    <div class="preset-active-banner">
       <div class="preset-active-info">
-        <i class="fas fa-check-circle"></i>
-        <span
+        <i :class="activePreset ? 'fas fa-check-circle' : 'fas fa-circle-info'"></i>
+        <span v-if="activePreset"
           >{{ t('preset_active_label') }}: <strong>{{ getActivePresetName() }}</strong></span
         >
+        <span v-else>{{ t('preset_none_label') }}</span>
       </div>
       <UiButton class="preset-reset-btn" :title="t('preset_reset_title')" @click="resetToDefaults">
         <i class="fas fa-undo"></i> {{ t('preset_reset') }}
@@ -169,8 +170,8 @@
       })
     })
 
+    toast.info(activePreset.value ? 'toast_preset_reset' : 'toast_defaults_reset')
     activePreset.value = null
-    toast.info('toast_preset_reset')
   }
 
   function isDefaultOsc(oscSettings: Partial<OscParams>) {

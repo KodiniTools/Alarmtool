@@ -210,9 +210,10 @@ export default {
     'The Alarm Tool is a web-based application for generating complex audio signals with 12 individually configurable oscillators.',
   faq_q2: 'How do I start an alarm?',
   faq_a2:
-    "Configure the oscillators as desired and click 'Start Alarm'. The sounds will play immediately.",
+    'Set up the oscillators or pick a preset, then click Play (▶) in the player bar at the bottom or press the space bar. The sounds play immediately.',
   faq_q3: 'Can I save my settings?',
-  faq_a3: "Yes! Use the 'Save Settings' and 'Load Settings' buttons to save your configuration.",
+  faq_a3:
+    'Yes. Under “Save options”, “Save” and “Load” keep your sound in the browser, “Export” and “Import” as a JSON file.',
   faq_q4: 'Which browsers are supported?',
   faq_a4:
     'All modern browsers with Web Audio API support: Chrome, Firefox, Safari, Edge (current versions).',
@@ -224,7 +225,7 @@ export default {
     'The global filter modifies the frequency spectrum of all oscillators simultaneously. Lowpass attenuates high frequencies, highpass attenuates low frequencies.',
   faq_q7: 'Can I export recordings?',
   faq_a7:
-    'Yes, with the Recording tab you can record your alarms and download them as audio files.',
+    'Yes. In the “Recording” tab you record the running alarm for 30 seconds to 5 minutes, download it and convert it to MP3 or WAV if needed.',
   faq_q8: 'What do Attack, Decay, Sustain, and Release mean?',
   faq_a8:
     'ADSR describes the envelope of a sound: Attack = rise time to peak level, Decay = fall time to sustain level, Sustain = hold level while the tone is active, Release = fade-out time after the tone is turned off.',
@@ -287,12 +288,14 @@ export default {
   // Preset Reset
   preset_active_label: 'Active Preset',
   preset_reset: 'Reset',
-  preset_reset_title: 'Remove preset and reset oscillators to defaults',
+  preset_reset_title: 'Reset filter and oscillators to defaults',
+  preset_none_label: 'No preset active',
 
   // Toast Messages - Presets
   toast_preset_loaded: 'Preset loaded.',
   toast_preset_load_error: 'Error loading preset.',
   toast_preset_reset: 'Preset removed. Oscillators reset to defaults.',
+  toast_defaults_reset: 'Filter and oscillators reset to defaults.',
 
   // Toast Messages - Undo/Redo
   toast_undo: 'Undone:',
