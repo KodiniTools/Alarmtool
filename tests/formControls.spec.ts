@@ -43,6 +43,23 @@ describe('SliderField', () => {
     expect(w.emitted('change')).toEqual([[500], [600]])
   })
 
+  it('begrenzt das Zahlfeld beim Bestätigen auf min/max (B6)', async () => {
+    const w = mount(SliderField, { props: { ...base, min: 0, max: 1, modelValue: 0.5 } })
+    const number = w.findAll('input')[1]
+    await number.setValue('5')
+    expect(w.emitted('update:modelValue')).toEqual([[1]])
+    expect(w.emitted('change')).toEqual([[1]])
+    expect((number.element as HTMLInputElement).value).toBe('1')
+  })
+
+  it('stellt bei leerer Eingabe den bisherigen Wert wieder her (B6)', async () => {
+    const w = mount(SliderField, { props: base })
+    const number = w.findAll('input')[1]
+    await number.setValue('')
+    expect(w.emitted('change')).toEqual([[440]])
+    expect((number.element as HTMLInputElement).value).toBe('440')
+  })
+
   it('deaktiviert beide Eingaben', () => {
     const w = mount(SliderField, { props: { ...base, disabled: true } })
     for (const i of w.findAll('input')) expect(i.element.disabled).toBe(true)

@@ -41,12 +41,15 @@
   import { useOscillators } from '@/composables/useOscillators'
   import { useToast } from '@/composables/useToast'
   import { useUndoRedo } from '@/composables/useUndoRedo'
+  import { usePlayer } from '@/composables/usePlayer'
   import { useI18n } from '@/i18n'
-  import { normalizeOscSettings, pickOscParams, type SoundSettings } from '@/lib/oscillatorDefaults'
+  import { pickOscParams, type SoundSettings } from '@/lib/oscillatorDefaults'
+  import { sanitizeSoundSettings, type ValidSoundSettings } from '@/lib/soundSettings'
 
   const store = useAlarmStore()
   const { updateFilter } = useAudioContext()
-  const { parsePattern } = useOscillators()
+  const { parsePattern, updateOscillatorParameter } = useOscillators()
+  const { restartAlarm } = usePlayer()
   const toast = useToast()
   const { withHistory } = useUndoRedo()
   const importInput = ref<HTMLInputElement | null>(null)
@@ -101,7 +104,11 @@
         frequency: store.filterSettings.frequency,
         Q: store.filterSettings.Q,
       },
-      oscillators: store.oscillators.map(pickOscParams),
+      // Ein/Aus-Zustand mitspeichern, damit der Klang beim Laden gleich bleibt
+      oscillators: store.oscillators.map((osc) => ({
+        ...pickOscParams(osc),
+        enabled: osc.enabled,
+      })),
     }
   }
 
@@ -121,7 +128,11 @@
         toast.info('toast_settings_none')
         return
       }
-      const settings = JSON.parse(raw)
+      const settings = sanitizeSoundSettings(JSON.parse(raw))
+      if (!settings) {
+        toast.error('toast_settings_load_error')
+        return
+      }
       withHistory({ labelKey: 'settings_load' }, () => applySettings(settings))
       toast.success('toast_settings_loaded')
     } catch {
@@ -153,7 +164,11 @@
     const reader = new FileReader()
     reader.onload = (e) => {
       try {
-        const settings = JSON.parse(e.target!.result as string)
+        const settings = sanitizeSoundSettings(JSON.parse(e.target!.result as string))
+        if (!settings) {
+          toast.error('toast_settings_import_error')
+          return
+        }
         withHistory({ labelKey: 'settings_import' }, () => applySettings(settings))
         toast.success('toast_settings_imported')
       } catch {
@@ -164,13 +179,19 @@
     input.value = ''
   }
 
-  function applySettings(settings: SoundSettings) {
-    if (settings.globalFilter) updateFilter(settings.globalFilter)
-    if (settings.oscillators?.length === store.oscillators.length) {
-      settings.oscillators.forEach((s, i) => {
-        store.updateOscillator(i, normalizeOscSettings(s))
-        parsePattern(i)
-      })
+  /** Übernimmt geprüfte Einstellungen; ein laufender Alarm spielt danach den neuen Klang. */
+  function applySettings(settings: ValidSoundSettings) {
+    updateFilter(settings.globalFilter)
+    settings.oscillators.forEach(({ enabled, ...params }, i) => {
+      store.updateOscillator(i, params)
+      parsePattern(i)
+      // Ältere Dateien ohne Ein/Aus-Zustand lassen die aktuelle Auswahl stehen
+      if (typeof enabled === 'boolean') updateOscillatorParameter(i, 'enabled', enabled)
+    })
+    if (store.isPlaying) {
+      // Laufende Oszillatoren mit den neuen Werten neu aufbauen (Frequenz, Welle, Pan)
+      restartAlarm()
+      store.activePresetKey = null
     }
   }
 </script>

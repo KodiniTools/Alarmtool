@@ -6,6 +6,7 @@ import { createPinia, setActivePinia } from 'pinia'
 
 const recorder = {
   startRecording: vi.fn(),
+  finishRecording: vi.fn(),
   downloadUrl: ref(''),
   downloadFilename: ref(''),
   showDownload: ref(false),
@@ -31,6 +32,7 @@ vi.mock('@/composables/useFormatConverter', async () => {
 })
 
 import RecorderControl from '@/components/RecorderControl.vue'
+import { useAlarmStore } from '@/stores/alarmStore'
 
 describe('RecorderControl', () => {
   beforeEach(() => {
@@ -64,5 +66,39 @@ describe('RecorderControl', () => {
     await dismiss!.trigger('click')
     expect(resetConversion).toHaveBeenCalled()
     expect(recorder.resetDownload).toHaveBeenCalled()
+  })
+
+  it('behält die Aufnahme nach dem Download, damit sie noch umgewandelt werden kann (B4)', async () => {
+    recorder.showDownload.value = true
+    recorder.downloadUrl.value = 'blob:x'
+    const w = mount(RecorderControl)
+    const download = w.findAll('.recorder-actions a').find((a) => a.attributes('href') === 'blob:x')
+    await download!.trigger('click')
+    await new Promise((r) => setTimeout(r, 150))
+    expect(recorder.resetDownload).not.toHaveBeenCalled()
+    expect(w.find('.convert-section').exists()).toBe(true)
+  })
+
+  it('zeigt „Aufnahme beenden“ während der Aufnahme und beendet sie damit (B5)', async () => {
+    const w = mount(RecorderControl)
+    const store = useAlarmStore()
+    expect(w.findAll('button').some((b) => b.text().includes('Aufnahme beenden'))).toBe(false)
+    store.isAlarmRunning = true
+    store.isRecording = true
+    await nextTick()
+    const stop = w.findAll('button').find((b) => b.text().includes('Aufnahme beenden'))
+    await stop!.trigger('click')
+    expect(recorder.finishRecording).toHaveBeenCalledTimes(1)
+  })
+
+  it('beendet die Aufnahme, wenn der Alarm gestoppt wird (B5)', async () => {
+    mount(RecorderControl)
+    const store = useAlarmStore()
+    store.isAlarmRunning = true
+    store.isRecording = true
+    await nextTick()
+    store.isAlarmRunning = false
+    await nextTick()
+    expect(recorder.finishRecording).toHaveBeenCalledTimes(1)
   })
 })

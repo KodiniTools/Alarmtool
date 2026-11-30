@@ -170,6 +170,10 @@
             @change="updateParameter('pattern', ($event.target as HTMLInputElement).value)"
           />
           <div class="form-text">{{ t('osc_pattern_help') }}</div>
+          <div v-if="patternInvalid" class="form-text osc-pattern-invalid" role="alert">
+            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+            {{ t('osc_pattern_invalid') }}
+          </div>
         </div>
       </div>
     </div>
@@ -177,7 +181,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, watch, type PropType } from 'vue'
+  import { computed, ref, watch, type PropType } from 'vue'
   import { useAlarmStore } from '@/stores/alarmStore'
   import { useOscillators } from '@/composables/useOscillators'
   import { useUndoRedo } from '@/composables/useUndoRedo'
@@ -186,6 +190,7 @@
   import { SliderField, UiButton, UiSwitch } from '@/components/ui'
   import { WAVE_TYPES, WAVE_ABBR } from '@/lib/waveforms'
   import { OSC_PARAMS, pickOscParams } from '@/lib/oscillatorDefaults'
+  import { isValidPattern } from '@/lib/oscillatorPreview'
   import type { Oscillator } from '@/stores/oscillatorStore'
 
   type EditableParam = Exclude<keyof Oscillator, 'id'>
@@ -203,6 +208,8 @@
 
   const showAdsr = ref(false)
   const settings = ref<Oscillator>({ ...props.oscillator })
+  // Ungültige Muster ersetzt die Wiedergabe durch 1500,300 — darauf hinweisen
+  const patternInvalid = computed(() => !isValidPattern(settings.value.pattern))
 
   watch(
     () => props.oscillator,

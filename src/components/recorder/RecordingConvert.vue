@@ -26,7 +26,7 @@
 
   <!-- Converted Download -->
   <div v-if="convertedUrl" class="convert-download">
-    <UiButton :href="convertedUrl" :download="convertedFilename" @click="handleConvertedDownload">
+    <UiButton :href="convertedUrl" :download="convertedFilename">
       <i class="fas fa-download"></i> {{ t('rec_download') }} {{ convertedFilename }}
     </UiButton>
     <UiIconButton variant="danger" size="sm" :label="t('rec_dismiss')" @click="resetConversion">
@@ -75,12 +75,6 @@
     } catch {
       // Error already handled in composable
     }
-  }
-
-  function handleConvertedDownload() {
-    setTimeout(() => {
-      resetConversion()
-    }, 100)
   }
 
   defineExpose({ reset: resetConversion })

@@ -17,12 +17,30 @@ export function toShape(waveType: string): WaveShape {
   return (SHAPES as readonly string[]).includes(waveType) ? (waveType as WaveShape) : 'sine'
 }
 
-/** Musterschritte in ms wie bei der Wiedergabe; ungültige Muster ergeben 1500,300. */
-export function parsePatternSteps(pattern: string | null | undefined): number[] {
-  const numbers = String(pattern ?? '')
+/** Positive Zahlen eines Musters; unlesbare oder nicht positive Teile entfallen. */
+function patternNumbers(pattern: string | null | undefined): number[] {
+  return String(pattern ?? '')
     .split(',')
     .map((x) => parseFloat(x.trim()))
     .filter((n) => !isNaN(n) && n > 0)
+}
+
+/**
+ * true, wenn das Muster so gilt, wie es dasteht: nur positive Zahlen, durch Komma
+ * getrennt, gerade Anzahl (mindestens zwei). Sonst spielt die Wiedergabe 1500,300.
+ */
+export function isValidPattern(pattern: string | null | undefined): boolean {
+  const parts = String(pattern ?? '').split(',')
+  return (
+    parts.length >= 2 &&
+    parts.length % 2 === 0 &&
+    parts.every((x) => /^\s*\d+(\.\d+)?\s*$/.test(x) && parseFloat(x) > 0)
+  )
+}
+
+/** Musterschritte in ms wie bei der Wiedergabe; ungültige Muster ergeben 1500,300. */
+export function parsePatternSteps(pattern: string | null | undefined): number[] {
+  const numbers = patternNumbers(pattern)
   return numbers.length >= 2 && numbers.length % 2 === 0 ? numbers : [...FALLBACK_PATTERN]
 }
 
@@ -85,6 +103,22 @@ export function envelopeSamples(
     out.push(level)
   }
   return out
+}
+
+/**
+ * Länge eines Durchlaufs des ganzen Alarms in ms: der längste Musterdurchlauf der
+ * eingeschalteten Oszillatoren, 0 ohne eingeschalteten Oszillator.
+ */
+export function alarmCycleMs(
+  oscillators: readonly Pick<PreviewOscillator, 'enabled' | 'pattern'>[]
+): number {
+  const cycles = oscillators.filter((o) => o.enabled).map(patternCycleMs)
+  return cycles.length ? Math.max(...cycles) : 0
+}
+
+/** true, wenn zwischen `prevMs` und `nowMs` ein Durchlauf der Länge `cycleMs` endet. */
+export function cycleEnded(prevMs: number, nowMs: number, cycleMs: number): boolean {
+  return cycleMs > 0 && Math.floor(nowMs / cycleMs) > Math.floor(prevMs / cycleMs)
 }
 
 /** Zeitfenster der Wellenform: vier Perioden des tiefsten aktiven Oszillators (ms). */

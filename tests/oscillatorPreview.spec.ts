@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import {
+  alarmCycleMs,
+  cycleEnded,
   envelopeAt,
   envelopeSamples,
+  isValidPattern,
   mixSamples,
   parsePatternSteps,
   rhythmWindowMs,
@@ -122,5 +125,38 @@ describe('envelopeAt', () => {
     expect(envelopeAt(o, 600 * 7 + 50)).toBeCloseTo(envelopeAt(o, 650))
     expect(envelopeAt(osc({ enabled: false }), 100)).toBe(0)
     expect(envelopeAt(o, -1)).toBe(0)
+  })
+})
+
+describe('isValidPattern (B9)', () => {
+  it('erkennt Muster, die die Wiedergabe unverändert übernimmt', () => {
+    expect(isValidPattern('500,200')).toBe(true)
+    expect(isValidPattern(' 150, 100,150 ,600 ')).toBe(true)
+    expect(isValidPattern('500')).toBe(false)
+    expect(isValidPattern('500,200,100')).toBe(false)
+    expect(isValidPattern('500,abc')).toBe(false)
+    expect(isValidPattern('500,0')).toBe(false)
+    expect(isValidPattern('')).toBe(false)
+  })
+})
+
+describe('alarmCycleMs / cycleEnded (B1)', () => {
+  it('nimmt den längsten Durchlauf der eingeschalteten Oszillatoren', () => {
+    expect(
+      alarmCycleMs([
+        osc({ pattern: '500,500' }),
+        osc({ pattern: '1500,300' }),
+        osc({ enabled: false, pattern: '9000,9000' }),
+      ])
+    ).toBe(1800)
+    expect(alarmCycleMs([osc({ enabled: false })])).toBe(0)
+    expect(alarmCycleMs([])).toBe(0)
+  })
+
+  it('meldet das Ende eines Durchlaufs genau einmal', () => {
+    expect(cycleEnded(900, 1000, 1000)).toBe(true)
+    expect(cycleEnded(800, 900, 1000)).toBe(false)
+    expect(cycleEnded(1000, 1100, 1000)).toBe(false)
+    expect(cycleEnded(0, 100, 0)).toBe(false)
   })
 })
