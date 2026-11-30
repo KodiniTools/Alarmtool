@@ -6,6 +6,7 @@ import { useToast } from './useToast'
 import { getOscRuntime, clearAllOscRuntime } from './useOscillatorRuntime'
 import { formatTime } from '@/lib/formatTime'
 import { alarmCycleMs, cycleEnded } from '@/lib/oscillatorPreview'
+import { isTypingTarget } from '@/lib/typingTarget'
 
 const TIMER_INTERVAL_MS = 100
 const AUDIO_CONTEXT_CLOSE_DELAY_MS = 2000
@@ -222,10 +223,8 @@ export function usePlayer() {
 
   // Keyboard shortcuts
   function handleKeyboard(event: KeyboardEvent) {
-    // Only if no input element is focused
-    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName ?? '')) {
-      return
-    }
+    // Only if the key press is not going into an input (also inside shadow roots, e.g. the chat widget)
+    if (isTypingTarget(event)) return
 
     switch (event.code) {
       case 'Space':
