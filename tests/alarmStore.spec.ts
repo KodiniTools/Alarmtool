@@ -44,7 +44,7 @@ describe('alarmStore facade', () => {
 
   it('updates filter settings and oscillators', () => {
     const store = useAlarmStore()
-    expect(store.filterSettings).toEqual({ type: 'none', frequency: 1000, Q: 1 })
+    expect(store.filterSettings).toEqual({ type: 'none', frequency: 1000, Q: 1, reverb: 0.3 })
     store.updateFilterSettings({ type: 'lowpass' })
     expect(store.filterSettings.type).toBe('lowpass')
     store.updateOscillator(4, { frequency: 880 })

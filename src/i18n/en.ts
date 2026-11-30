@@ -85,6 +85,8 @@ export default {
   filter_highpass: 'Highpass',
   filter_bandpass: 'Bandpass',
   filter_notch: 'Notch',
+  filter_reverb: 'Reverb (%)',
+  filter_reverb_help: 'Amount of echo and reverb: 0 = dry, 100 = strong room sound',
   filter_inactive_info: 'Select a filter type to adjust the sound character',
   // Dynamic filter labels
   filter_freq_cutoff: 'Cutoff Frequency (Hz)',

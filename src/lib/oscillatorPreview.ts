@@ -44,6 +44,18 @@ export function parsePatternSteps(pattern: string | null | undefined): number[] 
   return numbers.length >= 2 && numbers.length % 2 === 0 ? numbers : [...FALLBACK_PATTERN]
 }
 
+/**
+ * Kürzeste Ein- und Ausblendzeit in ms. Ein Sprung der Lautstärke ohne Rampe knackt
+ * hörbar, deshalb gilt auch bei Attack oder Release 0 diese Mindestrampe.
+ */
+export const MIN_RAMP_MS = 5
+
+/** Attack- bzw. Release-Zeit in ms, wie die Wiedergabe sie verwendet. */
+export function rampMs(value: number | null | undefined, fallback: number): number {
+  const ms = typeof value === 'number' && Number.isFinite(value) ? value : fallback
+  return Math.max(MIN_RAMP_MS, ms)
+}
+
 export type PreviewOscillator = Pick<
   OscParams,
   'waveType' | 'frequency' | 'volume' | 'attack' | 'decay' | 'sustain' | 'release' | 'pattern'
@@ -68,9 +80,9 @@ export function envelopeSamples(
   if (!osc.enabled || totalMs <= 0) return new Array<number>(n).fill(0)
 
   const steps = parsePatternSteps(osc.pattern)
-  const attack = Math.max(0, osc.attack || 20)
+  const attack = rampMs(osc.attack, 20)
   const decay = Math.max(0, osc.decay ?? 50)
-  const release = Math.max(0, osc.release || 80)
+  const release = rampMs(osc.release, 80)
   const peak = Math.max(0, osc.volume)
   const sustain = Math.max(0, Math.min(1, osc.sustain ?? 0.8)) * peak
 

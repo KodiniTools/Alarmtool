@@ -26,6 +26,8 @@ export interface FilterSettings {
   type: string
   frequency: number
   Q: number
+  /** Anteil von Echo und Hall am Klang, 0 (trocken) bis 1 */
+  reverb: number
 }
 
 export const DEFAULT_OSCILLATOR: Readonly<OscParams> = Object.freeze({
@@ -44,6 +46,7 @@ export const DEFAULT_FILTER: Readonly<FilterSettings> = Object.freeze({
   type: 'none',
   frequency: 1000,
   Q: 1,
+  reverb: 0.3,
 })
 
 /**

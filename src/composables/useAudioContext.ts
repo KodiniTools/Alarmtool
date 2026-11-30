@@ -27,14 +27,19 @@ export function useAudioContext() {
       store.finalOutputNode = store.audioCtx.createGain()
       store.finalOutputNode.gain.value = 1.0
 
-      // Connect chain: Master -> Filter -> Delay -> Reverb -> FinalOutput -> Destination
+      // Dry path: Master -> Filter -> FinalOutput -> Destination, so the tone
+      // starts without delay. Echo and reverb run in parallel and are mixed in
+      // by the "Hall" amount: Filter -> Delay (-> Reverb) -> Wet gain -> FinalOutput.
       // (setupGlobalFilter/setupEffects have just created these nodes)
       store.masterGainNode
         .connect(store.filterNode!)
-        .connect(store.delayNode!)
-        .connect(store.effectsOut!)
         .connect(store.finalOutputNode)
         .connect(store.audioCtx.destination)
+      store
+        .filterNode!.connect(store.delayNode!)
+        .connect(store.effectsOut!)
+        .connect(store.wetGainNode!)
+        .connect(store.finalOutputNode)
     }
 
     if (store.audioCtx.state === 'suspended') {
@@ -76,6 +81,10 @@ export function useAudioContext() {
     store.convolverNode.connect(store.reverbGain)
 
     store.effectsOut = store.reverbGain
+
+    // Share of echo and reverb in the output (0 = dry)
+    store.wetGainNode = store.audioCtx.createGain()
+    store.wetGainNode.gain.value = store.filterSettings.reverb
   }
 
   function loadReverbImpulseResponse() {
@@ -93,7 +102,7 @@ export function useAudioContext() {
     store.updateFilterSettings(settings)
     if (!store.filterNode || !store.audioCtx) return
 
-    const { type, frequency, Q } = settings
+    const { type, frequency, Q, reverb } = settings
     const now = store.audioCtx.currentTime
 
     if (type !== undefined) {
@@ -107,6 +116,10 @@ export function useAudioContext() {
     if (Q !== undefined) {
       store.filterNode.Q.setValueAtTime(Q, now)
     }
+
+    if (reverb !== undefined) {
+      store.wetGainNode?.gain.setValueAtTime(reverb, now)
+    }
   }
 
   function closeAudioContext() {
@@ -119,6 +132,7 @@ export function useAudioContext() {
       store.convolverNode = null
       store.reverbGain = null
       store.effectsOut = null
+      store.wetGainNode = null
       store.finalOutputNode = null
     }
   }

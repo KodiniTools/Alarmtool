@@ -103,6 +103,7 @@
         type: store.filterSettings.type,
         frequency: store.filterSettings.frequency,
         Q: store.filterSettings.Q,
+        reverb: store.filterSettings.reverb,
       },
       // Ein/Aus-Zustand mitspeichern, damit der Klang beim Laden gleich bleibt
       oscillators: store.oscillators.map((osc) => ({

@@ -84,6 +84,8 @@ export default {
   filter_highpass: 'Hochpass',
   filter_bandpass: 'Bandpass',
   filter_notch: 'Notch',
+  filter_reverb: 'Hall (%)',
+  filter_reverb_help: 'Anteil von Echo und Nachhall: 0 = trocken, 100 = starker Raumklang',
   filter_inactive_info: 'Wählen Sie einen Filtertyp, um die Klangfarbe anzupassen',
   // Dynamic filter labels
   filter_freq_cutoff: 'Grenzfrequenz (Hz)',

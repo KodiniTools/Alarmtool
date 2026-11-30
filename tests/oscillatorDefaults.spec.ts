@@ -66,3 +66,15 @@ describe('formatTime', () => {
     expect(formatTime(600_000)).toBe('10:00')
   })
 })
+
+describe('Presets nach B8', () => {
+  it('kein Preset verlässt sich auf Attack oder Release 0', async () => {
+    const { PRESETS } = await import('@/data/presets')
+    for (const preset of PRESETS) {
+      for (const o of preset.data.oscillators ?? []) {
+        expect(o.attack, preset.id).not.toBe(0)
+        expect(o.release, preset.id).not.toBe(0)
+      }
+    }
+  })
+})

@@ -50,6 +50,18 @@
       <div v-else class="filter-inactive-info">
         <small class="form-text">{{ t('filter_inactive_info') }}</small>
       </div>
+
+      <!-- Echo and reverb amount (independent of the filter type) -->
+      <SliderField
+        id="filterReverb"
+        :model-value="reverbPercent"
+        :label="t('filter_reverb')"
+        :min="0"
+        :max="100"
+        :step="1"
+        :help="t('filter_reverb_help')"
+        @update:model-value="setReverb"
+      />
     </div>
   </div>
 </template>
@@ -71,6 +83,8 @@
   const filterType = ref(store.filterSettings.type)
   const filterFrequency = ref(store.filterSettings.frequency)
   const filterQ = ref(store.filterSettings.Q)
+  // Shown as 0–100 %, stored as 0–1
+  const reverbPercent = ref(Math.round(store.filterSettings.reverb * 100))
 
   const { t } = useI18n()
 
@@ -96,6 +110,7 @@
       filterType.value = newSettings.type
       filterFrequency.value = newSettings.frequency
       filterQ.value = newSettings.Q
+      reverbPercent.value = Math.round(newSettings.reverb * 100)
     },
     { deep: true }
   )
@@ -120,17 +135,24 @@
     updateFilter()
   }
 
+  function setReverb(value: number) {
+    reverbPercent.value = value
+    updateFilter()
+  }
+
   function updateFilter() {
     const settings = {
       type: filterType.value,
       frequency: filterFrequency.value,
       Q: filterQ.value,
+      reverb: reverbPercent.value / 100,
     }
     const current = store.filterSettings
     if (
       settings.type === current.type &&
       settings.frequency === current.frequency &&
-      settings.Q === current.Q
+      settings.Q === current.Q &&
+      settings.reverb === current.reverb
     ) {
       return
     }

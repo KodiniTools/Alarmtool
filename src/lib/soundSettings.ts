@@ -52,6 +52,8 @@ function sanitizeFilter(raw: unknown): FilterSettings {
     type,
     frequency: clamp(raw.frequency, [limits.freqMin, limits.freqMax], DEFAULT_FILTER.frequency),
     Q: clamp(raw.Q, [limits.qMin, limits.qMax], DEFAULT_FILTER.Q),
+    // Fehlt in Dateien vor dem Hall-Regler: dann gilt die Grundeinstellung
+    reverb: clamp(raw.reverb, [0, 1], DEFAULT_FILTER.reverb),
   }
 }
 

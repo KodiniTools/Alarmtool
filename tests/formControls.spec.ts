@@ -108,12 +108,36 @@ describe('FilterControl mit SliderField', () => {
     await w.vm.$nextTick()
 
     await w.get('#filterFrequency').setValue('1500')
-    expect(updateFilter).toHaveBeenLastCalledWith({ type: 'lowpass', frequency: 1500, Q: 1 })
+    expect(updateFilter).toHaveBeenLastCalledWith({
+      type: 'lowpass',
+      frequency: 1500,
+      Q: 1,
+      reverb: 0.3,
+    })
     expect(recordChange).toHaveBeenCalledWith({ labelKey: 'tab_filter' })
 
     const qNumber = w.findAll('.slider-input-group')[1].findAll('input')[1]
     await qNumber.setValue('3')
-    expect(updateFilter).toHaveBeenLastCalledWith({ type: 'lowpass', frequency: 1500, Q: 3 })
+    expect(updateFilter).toHaveBeenLastCalledWith({
+      type: 'lowpass',
+      frequency: 1500,
+      Q: 3,
+      reverb: 0.3,
+    })
     expect(w.find('label[for="filterQ"]').exists()).toBe(true)
+  })
+
+  it('Hall-Regler (B7) gibt den Anteil als 0–1 weiter, auch ohne Filter', async () => {
+    const { default: FilterControl } = await import('@/components/FilterControl.vue')
+    const w = mount(FilterControl)
+    expect(w.find('#filterFrequency').exists()).toBe(false)
+
+    await w.get('#filterReverb').setValue('60')
+    expect(updateFilter).toHaveBeenLastCalledWith({
+      type: 'none',
+      frequency: 1000,
+      Q: 1,
+      reverb: 0.6,
+    })
   })
 })

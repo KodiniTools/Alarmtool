@@ -12,6 +12,7 @@ export const audioNodeRefs = {
   convolverNode: shallowRef<ConvolverNode | null>(null),
   reverbGain: shallowRef<GainNode | null>(null),
   effectsOut: shallowRef<GainNode | null>(null),
+  wetGainNode: shallowRef<GainNode | null>(null),
   finalOutputNode: shallowRef<GainNode | null>(null),
 } satisfies Record<string, ShallowRef<unknown>>
 
