@@ -1,6 +1,6 @@
 import { useAlarmStore } from '@/stores/alarmStore'
 import { getOscRuntime, setOscRuntime } from './useOscillatorRuntime'
-import { parsePatternSteps } from '@/lib/oscillatorPreview'
+import { parsePatternSteps, rampMs } from '@/lib/oscillatorPreview'
 
 export function useOscillatorPattern() {
   const store = useAlarmStore()
@@ -30,7 +30,7 @@ export function useOscillatorPattern() {
       gain.cancelScheduledValues(now)
 
       if (on) {
-        const attackSec = (oscData.attack || 20) / 1000
+        const attackSec = rampMs(oscData.attack, 20) / 1000
         const decaySec = (oscData.decay ?? 50) / 1000
         const sustainLevel = oscData.sustain ?? 0.8
         const peakVol = oscData.volume
@@ -40,7 +40,7 @@ export function useOscillatorPattern() {
         gain.linearRampToValueAtTime(peakVol, now + attackSec)
         gain.linearRampToValueAtTime(sustainVol, now + attackSec + decaySec)
       } else {
-        const releaseSec = (oscData.release || 80) / 1000
+        const releaseSec = rampMs(oscData.release, 80) / 1000
         gain.setValueAtTime(gain.value, now)
         gain.linearRampToValueAtTime(0, now + releaseSec)
       }

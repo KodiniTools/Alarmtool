@@ -47,6 +47,7 @@ function captureSnapshot(): SoundSnapshot {
       type: store.filterSettings.type,
       frequency: store.filterSettings.frequency,
       Q: store.filterSettings.Q,
+      reverb: store.filterSettings.reverb,
     },
     oscillators: store.oscillators.map((osc) => ({
       enabled: osc.enabled,

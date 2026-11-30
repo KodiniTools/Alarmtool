@@ -50,6 +50,33 @@ describe('RecorderControl', () => {
     expect(w.find('.convert-section').exists()).toBe(true)
   })
 
+  it('wandelt mit der Kanalwahl der Aufnahme um, nicht mit einer späteren Auswahl (B13)', async () => {
+    const store = useAlarmStore()
+    store.isAlarmRunning = true
+    const w = mount(RecorderControl)
+    const channels = w
+      .findAll('select')
+      .find((sel) => sel.findAll('option').some((o) => o.element.value === 'stereo'))!
+    await channels.setValue('stereo')
+    await w
+      .findAll('button')
+      .find((b) => b.text().includes('Aufnahme starten'))!
+      .trigger('click')
+    expect(recorder.startRecording).toHaveBeenCalledWith(60000, expect.anything(), false)
+
+    recorder.showDownload.value = true
+    recorder.recordedBlob.value = new Blob(['x'], { type: 'audio/webm' })
+    recorder.downloadFilename.value = 'alarm.webm'
+    await channels.setValue('mono')
+    await w.findAll('.convert-actions button')[0].trigger('click')
+    expect(convertBlob).toHaveBeenCalledWith(
+      recorder.recordedBlob.value,
+      'mp3',
+      'alarm.webm',
+      false
+    )
+  })
+
   it('wandelt die Aufnahme mit Dateiname und Mono-Einstellung um', async () => {
     recorder.showDownload.value = true
     recorder.recordedBlob.value = new Blob(['x'], { type: 'audio/webm' })

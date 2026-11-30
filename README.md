@@ -31,8 +31,7 @@ Eine moderne Vue 3 Anwendung zur Erzeugung komplexer Audiosignale mit 12 individ
   - Einfach erweiterbar
 
 - 🌓 **Theme Support**
-  - Dark Mode (Standard)
-  - Light Mode
+  - Dark Mode (Standard) und Light Mode, Umschaltung über die Navigationsleiste der Website
 
 - 💾 **Einstellungsverwaltung**
   - Speichern/Laden (LocalStorage)
@@ -60,7 +59,6 @@ npm run preview
 alarm-tool-vue/
 ├── src/
 │   ├── components/          # Vue Komponenten
-│   │   ├── TopToolbar.vue   # Sprach- und Theme-Switcher
 │   │   ├── FilterControl.vue
 │   │   ├── OscillatorGrid.vue
 │   │   ├── OscillatorItem.vue
@@ -100,9 +98,9 @@ alarm-tool-vue/
 ### Aufnahme erstellen
 
 1. Starte zuerst den Alarm
-2. Wähle eine Aufnahmedauer (1-5 Minuten)
+2. Wähle eine Aufnahmedauer (30 Sekunden bis 5 Minuten)
 3. Klicke auf "Aufnahme starten"
-4. Nach Ablauf der Zeit erscheint automatisch ein Download-Link
+4. Nach Ablauf der Zeit oder mit "Aufnahme beenden" erscheinen Download und Umwandlung in MP3/WAV
 
 ### Einstellungen speichern
 
@@ -116,7 +114,7 @@ alarm-tool-vue/
 - **Leertaste**: Play/Pause
 - **Esc**: Stop
 - **M**: Mute/Unmute
-- **L**: Loop aktivieren/deaktivieren
+- **L**: Loop an (Alarm wiederholt sich bis Stopp, Standard) oder aus (ein Durchlauf)
 
 ## Technologie-Stack
 
@@ -157,12 +155,11 @@ export const translations = { de, en, fr }
 3. Implementiere Logik in `src/composables/useOscillators.ts`
 
 ## Lizenz
+
 MIT Lizenz
 
 Open Source - frei verwendbar und anpassbar
 
 ## Autor
+
 Dinko Ramić Kodini Tools kodinitools.com
-
-
-

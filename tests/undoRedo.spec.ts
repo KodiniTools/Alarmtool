@@ -104,7 +104,7 @@ describe('useUndoRedo', () => {
     expect(store.filterSettings.type).toBe('lowpass')
 
     history.undo()
-    expect(store.filterSettings).toEqual({ type: 'none', frequency: 1000, Q: 1 })
+    expect(store.filterSettings).toEqual({ type: 'none', frequency: 1000, Q: 1, reverb: 0.3 })
   })
 })
 

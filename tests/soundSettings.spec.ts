@@ -26,7 +26,12 @@ describe('sanitizeSoundSettings', () => {
         pattern: 3,
       }),
     })!
-    expect(res.globalFilter).toEqual({ type: 'none', frequency: 20000, Q: 0.1 })
+    // reverb fehlt in älteren Dateien: Grundeinstellung
+    expect(res.globalFilter).toEqual({ type: 'none', frequency: 20000, Q: 0.1, reverb: 0.3 })
+    expect(
+      sanitizeSoundSettings({ oscillators: oscs(), globalFilter: { reverb: 7 } })!.globalFilter
+        .reverb
+    ).toBe(1)
     const o = res.oscillators[0]
     expect(o).toMatchObject({
       volume: 1,

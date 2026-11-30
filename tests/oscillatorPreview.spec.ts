@@ -7,6 +7,7 @@ import {
   isValidPattern,
   mixSamples,
   parsePatternSteps,
+  rampMs,
   rhythmWindowMs,
   sampleCount,
   toShape,
@@ -158,5 +159,21 @@ describe('alarmCycleMs / cycleEnded (B1)', () => {
     expect(cycleEnded(800, 900, 1000)).toBe(false)
     expect(cycleEnded(1000, 1100, 1000)).toBe(false)
     expect(cycleEnded(0, 100, 0)).toBe(false)
+  })
+})
+
+describe('rampMs (B8)', () => {
+  it('nimmt Attack/Release 0 ernst, aber nie kürzer als die Mindestrampe', () => {
+    expect(rampMs(0, 20)).toBe(5)
+    expect(rampMs(3, 20)).toBe(5)
+    expect(rampMs(150, 20)).toBe(150)
+    expect(rampMs(undefined, 80)).toBe(80)
+  })
+
+  it('die Hüllkurve erreicht mit Attack 0 nach 5 ms die volle Lautstärke', () => {
+    const o = osc({ attack: 0, decay: 0, sustain: 1, volume: 1, release: 0, pattern: '300,300' })
+    expect(envelopeAt(o, 2.5)).toBeCloseTo(0.5)
+    expect(envelopeAt(o, 5)).toBeCloseTo(1)
+    expect(envelopeAt(o, 305)).toBeCloseTo(0)
   })
 })
