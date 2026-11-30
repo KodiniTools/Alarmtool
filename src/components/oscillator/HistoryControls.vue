@@ -48,6 +48,7 @@
   import { useToast } from '@/composables/useToast'
   import { useI18n } from '@/i18n'
   import { describeHistoryAction } from '@/lib/historyLabel'
+  import { isTypingTarget } from '@/lib/typingTarget'
 
   const { canUndo, canRedo, undoCount, redoCount, nextUndoAction, nextRedoAction, undo, redo } =
     useUndoRedo()
@@ -84,8 +85,7 @@
   // Global shortcuts: Ctrl/⌘+Z = undo, Ctrl/⌘+Y or Ctrl/⌘+Shift+Z = redo.
   // Ignored while typing so native text undo keeps working in inputs.
   function handleKeyboard(event: KeyboardEvent) {
-    const tag = (event.target as HTMLElement | null)?.tagName
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+    if (isTypingTarget(event)) return
     if (!event.ctrlKey && !event.metaKey) return
 
     const key = event.key.toLowerCase()
