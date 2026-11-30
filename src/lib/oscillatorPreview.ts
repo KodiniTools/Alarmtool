@@ -105,6 +105,22 @@ export function envelopeSamples(
   return out
 }
 
+/**
+ * Länge eines Durchlaufs des ganzen Alarms in ms: der längste Musterdurchlauf der
+ * eingeschalteten Oszillatoren, 0 ohne eingeschalteten Oszillator.
+ */
+export function alarmCycleMs(
+  oscillators: readonly Pick<PreviewOscillator, 'enabled' | 'pattern'>[]
+): number {
+  const cycles = oscillators.filter((o) => o.enabled).map(patternCycleMs)
+  return cycles.length ? Math.max(...cycles) : 0
+}
+
+/** true, wenn zwischen `prevMs` und `nowMs` ein Durchlauf der Länge `cycleMs` endet. */
+export function cycleEnded(prevMs: number, nowMs: number, cycleMs: number): boolean {
+  return cycleMs > 0 && Math.floor(nowMs / cycleMs) > Math.floor(prevMs / cycleMs)
+}
+
 /** Zeitfenster der Wellenform: vier Perioden des tiefsten aktiven Oszillators (ms). */
 export function waveWindowMs(oscillators: readonly PreviewOscillator[]): number {
   const freqs = oscillators.filter((o) => o.enabled && o.frequency > 0).map((o) => o.frequency)

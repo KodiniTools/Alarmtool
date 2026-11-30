@@ -255,8 +255,8 @@ export default {
   toast_alarm_stopped: 'Alarm gestoppt.',
   toast_mute_on: 'Ton stummgeschaltet.',
   toast_mute_off: 'Ton wieder aktiviert.',
-  toast_loop_on: 'Loop-Modus aktiviert (5 Min. Zyklus).',
-  toast_loop_off: 'Loop-Modus deaktiviert.',
+  toast_loop_on: 'Loop an: Der Alarm wiederholt sich, bis du ihn stoppst.',
+  toast_loop_off: 'Loop aus: Der Alarm endet nach einem Durchlauf.',
 
   // Toast Messages - Recording
   toast_rec_no_alarm: 'Bitte starte zuerst den Alarm, bevor du eine Aufnahme beginnst.',

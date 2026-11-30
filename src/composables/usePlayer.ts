@@ -5,9 +5,9 @@ import { useOscillators } from './useOscillators'
 import { useToast } from './useToast'
 import { getOscRuntime, clearAllOscRuntime } from './useOscillatorRuntime'
 import { formatTime } from '@/lib/formatTime'
+import { alarmCycleMs, cycleEnded } from '@/lib/oscillatorPreview'
 
 const TIMER_INTERVAL_MS = 100
-const LOOP_DURATION_MS = 300000 // 5 minutes
 const AUDIO_CONTEXT_CLOSE_DELAY_MS = 2000
 
 // Shared across every usePlayer() instance (sticky player, keyboard shortcuts,
@@ -181,10 +181,17 @@ export function usePlayer() {
 
     playbackTimer.value = setInterval(() => {
       if (store.isPlaying && !store.isPaused) {
+        const prev = store.currentTime
         store.currentTime += TIMER_INTERVAL_MS
 
-        if (store.isLooping && store.currentTime >= LOOP_DURATION_MS) {
-          store.currentTime = 0
+        // Without loop the alarm ends after one pass of its longest pattern.
+        // A running recording keeps it playing for the chosen duration.
+        if (
+          !store.isLooping &&
+          !store.isRecording &&
+          cycleEnded(prev, store.currentTime, alarmCycleMs(store.oscillators))
+        ) {
+          stopAlarm()
         }
       }
     }, TIMER_INTERVAL_MS)
