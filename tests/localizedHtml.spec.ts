@@ -150,10 +150,35 @@ describe('localizeIndexHtml', () => {
       '<!--#include virtual="/partials/nav.html" -->',
       '<!--#include virtual="/partials/footer.html" -->',
       '<!--#include virtual="/partials/cookie-banner.html" -->',
-      '<div id="app"></div>',
+      `<div id="app"><h1>${PAGE_META.landing.en.h1}</h1></div>`,
       "localStorage.getItem('theme')",
     ]) {
       expect(html).toContain(snippet)
     }
+  })
+
+  it('H1 steht je Seite und Sprache im HTML und passt zu den Übersetzungen', () => {
+    for (const lang of ['de', 'en'] as const) {
+      for (const page of ['landing', 'app'] as const) {
+        const html = localizeIndexHtml(SOURCE, page, lang)
+        expect(html).toContain(`<div id="app"><h1>${PAGE_META[page][lang].h1}</h1></div>`)
+        expect(html.match(/<h1/g)).toHaveLength(1)
+      }
+    }
+    expect(PAGE_META.landing.de.h1).toBe('Kreieren Sie Ihren Alarm mit 12 Oszillatoren')
+    expect(PAGE_META.app.en.h1).toBe('Modern Alarm Tool')
+  })
+
+  it('bricht ab, wenn der App-Container fehlt oder fremden Inhalt hat', () => {
+    expect(() =>
+      localizeIndexHtml(SOURCE.replace(/<div id="app">[\s\S]*?<\/div>/, ''), 'landing', 'en')
+    ).toThrow(/id="app"/)
+    expect(() =>
+      localizeIndexHtml(
+        SOURCE.replace(/<div id="app">[\s\S]*?<\/div>/, '<div id="app"><p>x</p></div>'),
+        'landing',
+        'en'
+      )
+    ).toThrow(/id="app"/)
   })
 })

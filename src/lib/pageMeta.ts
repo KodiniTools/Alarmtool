@@ -2,6 +2,9 @@
 // Ohne Vue- und Alias-Importe, weil vite.config.js daraus beim Build die
 // statische Kopie app/index.html erzeugt.
 
+import de from '../i18n/de'
+import en from '../i18n/en'
+
 export const SITE_URL = 'https://kodinitools.com/alarmtool/'
 
 export type Page = 'landing' | 'app'
@@ -10,6 +13,8 @@ type MetaLang = 'de' | 'en'
 export interface PageMeta {
   title: string
   description: string
+  /** H1 der Seite; steht schon im HTML, bevor die App startet (siehe localizedHtml.ts). */
+  h1: string
 }
 
 /** Router-Pfad je Seite. Die App endet auf „/“, weil der Build dort eine statische index.html ablegt. */
@@ -24,11 +29,14 @@ export const PAGE_META: Record<Page, Record<MetaLang, PageMeta>> = {
   landing: {
     de: {
       title: 'Alarmton-Generator online – Alarmton erstellen | KodiniTools',
+      // = LandingHero.vue: lp_title_line1 + lp_title_line2
+      h1: `${de.lp_title_line1} ${de.lp_title_line2}`,
       description:
         'Eigenen Alarmton im Browser bauen: 12 Oszillatoren, 6 Wellenformen, ADSR-Hüllkurve, Filter und 14 Presets. Als WAV oder MP3 speichern. Kostenlos, ohne Anmeldung.',
     },
     en: {
       title: 'Alarm Sound Generator Online – Create Alarm Tones | KodiniTools',
+      h1: `${en.lp_title_line1} ${en.lp_title_line2}`,
       description:
         'Build your own alarm sound in the browser: 12 oscillators, 6 waveforms, ADSR envelope, filter and 14 presets. Save as WAV or MP3. Free, no sign-up.',
     },
@@ -36,11 +44,14 @@ export const PAGE_META: Record<Page, Record<MetaLang, PageMeta>> = {
   app: {
     de: {
       title: 'Alarmtool – Alarmton mit 12 Oszillatoren erstellen | KodiniTools',
+      // = AppPage.vue: app_title
+      h1: de.app_title,
       description:
         'Alarmton im Browser bauen: 12 Oszillatoren mit sechs Wellenformen, Hüllkurve, Rhythmusmuster, Filter und Aufnahme als WAV oder MP3. Kostenlos, ohne Installation.',
     },
     en: {
       title: 'Alarm Tool – Build Alarm Sounds with 12 Oscillators | KodiniTools',
+      h1: en.app_title,
       description:
         'Build an alarm sound in your browser: 12 oscillators with six waveforms, envelope, rhythm pattern, filter and recording as WAV or MP3. Free, no installation.',
     },

@@ -21,6 +21,23 @@ function setMetaContent(html: string, attr: 'name' | 'property', key: string, va
   return html.replace(pattern, (_m, start: string, end: string) => `${start}${value}${end}`)
 }
 
+/** App-Container, leer oder mit der statischen H1 (so liefert index.html ihn aus). */
+const APP_CONTAINER = /<div id="app">(?:<h1>[^<]*<\/h1>)?<\/div>/g
+
+/**
+ * Setzt die statische H1 in `<div id="app">`; Vue ersetzt sie beim Mount. Bricht ab, wenn der
+ * Container fehlt, doppelt vorkommt oder schon anderen Inhalt hat.
+ */
+function setAppH1(html: string, h1: string): string {
+  const matches = html.match(APP_CONTAINER) ?? []
+  if (matches.length !== 1) {
+    throw new Error(
+      `localizedHtml: <div id="app"> kommt ${matches.length}× leer vor, erwartet genau 1×`
+    )
+  }
+  return html.replace(APP_CONTAINER, () => `<div id="app"><h1>${escapeHtml(h1)}</h1></div>`)
+}
+
 const JSON_LD_PATTERN = /(<script type="application\/ld\+json">)([\s\S]*?)(\n?[ \t]*<\/script>)/
 
 /**
@@ -39,6 +56,7 @@ function patchJsonLd(html: string, patch: Record<string, unknown>): string {
  * Erzeugt aus der deutschen Landing-index.html die Fassung für Seite und Sprache.
  * - Seite: alle Links auf SITE_URL (Canonical, hreflang, og:url, JSON-LD) zeigen auf die Seite.
  * - Titel und Beschreibung der Seite in der Sprache, auch für Open Graph und Twitter.
+ * - H1 der Seite in der Sprache in `<div id="app">` (Vue ersetzt sie beim Start).
  * - Keywords, Vorschaubild samt Alt-Text und JSON-LD (Name, Beschreibung, Funktionsliste)
  *   in der Sprache aus SITE_META.
  * - Englisch zusätzlich: <html lang="en">, Canonical/og:url/twitter:url mit ?lang=en und
@@ -59,6 +77,7 @@ export function localizeIndexHtml(sourceHtml: string, page: Page, lang: HtmlLang
     .replaceAll(`"${SITE_URL}"`, `"${base}"`)
     .replaceAll(`"${SITE_URL}?lang=en"`, `"${base}?lang=en"`)
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title}</title>`)
+  html = setAppH1(html, meta.h1)
   html = setMetaContent(html, 'name', 'description', description)
   html = setMetaContent(html, 'name', 'keywords', escapeHtml(site.keywords))
   html = setMetaContent(html, 'property', 'og:title', title)
