@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Alarmtool · Hellgoldene Buttons (Landingpage und App)
+   --------------------------------------------------------------------------
+   Rein visuelle Schicht, nach den Etappen-Schichten importiert. Keine
+   Änderung an Vue, Logik, Stores oder Audio.
+
+   Erfasst alle Aktions-Buttons:
+     .btn (UiButton/UiIconButton: primär, sekundär, danger, Landing-CTAs,
+     Download-Links), Transport-Buttons und Loop/Stumm im Player,
+     Preset-Aktionen, Rückgängig/Wiederholen, Gehörschutz-Hinweis.
+   Bewusst nicht erfasst (andere Rolle, Gold markiert dort den aktiven
+   Zustand): Tab-Leiste, Klappbereiche, Oszillator-Liste und
+   Wellenform-Auswahl, Speichermenü, Schalter, Toast-Schließen,
+   globale SSI-Navigation.
+
+   Farben ausschließlich aus Tokens (tokens.css, --ds-btn-*):
+   - Dark:  Schrift --ds-btn-ink auf Gold.
+   - Light: weiße Schrift mit 1 px Umriss --ds-btn-ink; SVG-Icons erhalten
+            denselben Umriss über drop-shadow.
+   - Rahmen --ds-btn-border in beiden Themes.
+
+   Zustände:
+   - Hover:     dunklerer Goldverlauf.
+   - Gedrückt:  :active, aria-pressed="true" und die aktiven Klassen zeigen
+                --ds-btn-gold-pressed plus 2 px Innenlinie (Form, nicht nur Farbe).
+   - Fokus:     2 px Abstand + 2 px Ring in --ds-text (≥ 14:1 zur Seite),
+                im Modus „erzwungene Farben“ als Outline.
+   - Disabled:  halbe Deckkraft, ohne Verlauf (WCAG nimmt inaktive Bedien-
+                elemente von 1.4.3/1.4.11 aus).
+   `:root body` hebt die Spezifität über alle bisherigen Button-Regeln.
+   ========================================================================== */
+
+/* === Grundzustand === */
+:root body .btn,
+:root body .transport-btn,
+:root body .player-aux-btn,
+:root body .preset-play-btn,
+:root body .history-btn,
+:root body .hearing-warning__dismiss {
+  border: var(--ds-border-width) solid var(--ds-btn-border);
+  background-color: var(--ds-btn-gold);
+  background-image: var(--ds-btn-gold-grad);
+  color: var(--ds-btn-text);
+  opacity: 1;
+  transition:
+    background-color var(--ds-duration) var(--ds-ease),
+    box-shadow var(--ds-duration) var(--ds-ease);
+}
+
+/* Primär bleibt über das Gewicht erkennbar (alle Buttons tragen jetzt Gold). */
+:root body .btn-primary,
+:root body .btn-success {
+  font-weight: var(--ds-weight-semibold);
+}
+
+/* Light: 1 px Umriss --ds-btn-ink um weiße Schrift und Icons. Der Strich ist
+   2 px breit und liegt hinter der Füllung (paint-order), außen bleibt 1 px;
+   ohne paint-order-Unterstützung wird die Schrift dunkel, bleibt also lesbar.
+   Font-Awesome-Icons sind Schrift und erhalten denselben Strich. */
+:root[data-theme='light'] body .btn,
+:root[data-theme='light'] body .transport-btn,
+:root[data-theme='light'] body .player-aux-btn,
+:root[data-theme='light'] body .preset-play-btn,
+:root[data-theme='light'] body .history-btn,
+:root[data-theme='light'] body .hearing-warning__dismiss {
+  -webkit-text-stroke: 2px var(--ds-btn-ink);
+  paint-order: stroke fill;
+}
+
+:root[data-theme='light'] body .btn svg,
+:root[data-theme='light'] body .history-btn svg {
+  filter: drop-shadow(1px 0 0 var(--ds-btn-ink)) drop-shadow(-1px 0 0 var(--ds-btn-ink))
+    drop-shadow(0 1px 0 var(--ds-btn-ink)) drop-shadow(0 -1px 0 var(--ds-btn-ink));
+}
+
+/* === Hover === */
+:root body .btn:hover:not(:disabled),
+:root body .transport-btn:hover:not(:disabled),
+:root body .player-aux-btn:hover:not(:disabled),
+:root body .preset-play-btn:hover:not(:disabled),
+:root body .history-btn:hover:not(:disabled),
+:root body .hearing-warning__dismiss:hover:not(:disabled) {
+  background-color: var(--ds-btn-gold-hover);
+  background-image: var(--ds-btn-gold-grad-hover);
+  color: var(--ds-btn-text);
+}
+
+/* === Gedrückt / eingeschaltet === */
+:root body .btn:active:not(:disabled),
+:root body .transport-btn:active:not(:disabled),
+:root body .player-aux-btn:active:not(:disabled),
+:root body .preset-play-btn:active:not(:disabled),
+:root body .history-btn:active:not(:disabled),
+:root body .hearing-warning__dismiss:active:not(:disabled),
+:root body .player-aux-btn[aria-pressed='true'],
+:root body .player-aux-btn[aria-pressed='true']:hover,
+:root body .player-aux-btn--active,
+:root body .player-aux-btn--active:hover,
+:root body .preset-play-btn.active,
+:root body .preset-play-btn.active:hover,
+:root body .transport-btn--play.transport-btn--active,
+:root body .transport-btn--play.transport-btn--active:hover {
+  background-color: var(--ds-btn-gold-pressed);
+  background-image: none;
+  color: var(--ds-btn-text);
+  box-shadow: var(--ds-btn-pressed-ring);
+}
+
+/* === Fokus (Tastatur) === */
+:root body .btn:focus-visible,
+:root body .transport-btn:focus-visible,
+:root body .player-aux-btn:focus-visible,
+:root body .preset-play-btn:focus-visible,
+:root body .history-btn:focus-visible,
+:root body .hearing-warning__dismiss:focus-visible {
+  /* Transparente Outline: im Modus „erzwungene Farben“ entfällt box-shadow,
+     die Outline wird dort in Systemfarbe sichtbar. */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--ds-btn-focus-ring);
+}
+
+:root body .player-aux-btn[aria-pressed='true']:focus-visible,
+:root body .player-aux-btn--active:focus-visible,
+:root body .preset-play-btn.active:focus-visible,
+:root body .transport-btn--play.transport-btn--active:focus-visible {
+  box-shadow: var(--ds-btn-pressed-ring), var(--ds-btn-focus-ring);
+}
+
+/* === Inaktiv === */
+:root body .btn:disabled,
+:root body .transport-btn:disabled,
+:root body .player-aux-btn:disabled,
+:root body .preset-play-btn:disabled,
+:root body .history-btn:disabled,
+:root body .hearing-warning__dismiss:disabled {
+  background-image: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Laufende Wiedergabe: Play ist gesperrt, bleibt aber als „an“ voll sichtbar */
+:root body .transport-btn--play.transport-btn--active:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* Zähler-Badge am Rückgängig-Button: dunkle Fläche, heller Text, ohne Umriss */
+:root body .history-count,
+:root[data-theme='light'] body .history-count {
+  background-color: var(--ds-btn-ink);
+  color: var(--ds-btn-gold);
+  -webkit-text-stroke: 0;
+}
+
+/* === Erzwungene Farben (Windows-Kontrastmodus) === */
+@media (forced-colors: active) {
+  :root:is([data-theme]) body .btn,
+  :root:is([data-theme]) body .transport-btn,
+  :root:is([data-theme]) body .player-aux-btn,
+  :root:is([data-theme]) body .preset-play-btn,
+  :root:is([data-theme]) body .history-btn,
+  :root:is([data-theme]) body .hearing-warning__dismiss {
+    border-color: ButtonBorder;
+    background-image: none;
+    color: ButtonText;
+    -webkit-text-stroke: 0;
+  }
+
+  :root:is([data-theme]) body .btn svg,
+  :root:is([data-theme]) body .history-btn svg {
+    filter: none;
+  }
+
+  :root body .player-aux-btn[aria-pressed='true'],
+  :root body .preset-play-btn.active,
+  :root body .transport-btn--play.transport-btn--active {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+}
