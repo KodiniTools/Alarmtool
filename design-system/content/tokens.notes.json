@@ -24,7 +24,13 @@
       "ds-success": "Läuft-Status (Punkt und Label), SIN-Chip, Erfolgs-Toast (Kante, Icon, Countdown). Dark 8.6:1 auf surface-1; Light 5.4:1 / 4.6:1 auf surface-2.",
       "ds-warning": "Pausiert-Status, PLS-Chip, Warn-Toast. Dark 8.7:1; Light 5.0:1 auf surface-1, 4.3:1 auf surface-2 (Chip, Quellwert — flagged).",
       "ds-danger": "Danger-Buttons (Text auf flacher Fläche), SAW-Chip, Fehler-Toast, Gehörschutz-Kante und -Icon. Dark 5.6:1; Light 5.0:1 auf surface-1, 4.3:1 auf surface-2 (Chip, Quellwert — flagged).",
-      "ds-info": "TRI-Chip und Standardkante/-Icon der Toasts. Dark 7.2:1; Light 6.9:1 auf surface-1."
+      "ds-info": "TRI-Chip und Standardkante/-Icon der Toasts. Dark 7.2:1; Light 6.9:1 auf surface-1.",
+      "ds-btn-gold": "Hellgoldene Grundfläche aller Aktions-Buttons (.btn, Transport, Loop/Stumm, Preset-Aktionen, Rückgängig/Wiederholen, Gehörschutz-Hinweis); Verlauf darüber aus ds-btn-gold-grad. Schrift des Zähler-Badges am Rückgängig-Button.",
+      "ds-btn-gold-hover": "Hover der hellgoldenen Buttons (Verlauf ds-btn-gold-grad-hover).",
+      "ds-btn-gold-pressed": "Gedrückt/eingeschaltet: :active, aria-pressed, laufendes Preset und Play; zusammen mit der 2-px-Innenlinie ds-btn-pressed-ring.",
+      "ds-btn-ink": "Dunkle Tinte der Goldbuttons: Schrift im Dark-Theme, 1-px-Umriss der weißen Schrift im Light-Theme, Innenlinie im gedrückten Zustand, Fläche des Zähler-Badges. ≥ 6,8:1 auf jedem Goldstopp.",
+      "ds-btn-border": "1-px-Rahmen der Goldbuttons in beiden Themes; hebt die Fläche auf hellen Seiten mit ≥ 5,4:1 ab (WCAG 1.4.11).",
+      "ds-btn-text": "Schriftfarbe der Goldbuttons: Dark #2a1a04, Light Weiß mit Umriss ds-btn-ink."
     },
     "extra": []
   },

@@ -81,6 +81,20 @@
   /* Verlauf gefüllter Buttons (Equalizer-19-Muster), jeder Stopp ≥ 4,5:1 zu Weiß */
   --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  /* Hellgoldene Buttons (buttons-gold.css). Kontrast nach WCAG 2.2, geprüft in
+     tests/buttonsGold.spec.ts: Schrift --ds-btn-ink auf jedem Goldstopp ≥ 6,8:1,
+     Rahmen --ds-btn-border gegen helle Seitenflächen ≥ 5,4:1 (1.4.11). */
+  --ds-btn-gold: #e3c798;
+  --ds-btn-gold-grad: linear-gradient(180deg, #f1deba 0%, #e3c798 50%, #d3ab6f 100%);
+  --ds-btn-gold-hover: #d8b37a;
+  --ds-btn-gold-grad-hover: linear-gradient(180deg, #e6cca0 0%, #d8b37a 50%, #cc9e5c 100%);
+  --ds-btn-gold-pressed: #cc9e5c;
+  --ds-btn-ink: #2a1a04;
+  --ds-btn-border: #7a5218;
+  /* Dark: dunkle Schrift ohne Umriss */
+  --ds-btn-text: #2a1a04;
+  --ds-btn-focus-ring: 0 0 0 2px var(--ds-surface-0), 0 0 0 4px var(--ds-text);
+  --ds-btn-pressed-ring: inset 0 0 0 2px var(--ds-btn-ink);
   /* Dezente blau-cyan Tiefenwirkung der App-Fläche (Etappe 1) */
   --ds-app-glow:
     radial-gradient(ellipse 72% 38% at 82% 4%, rgba(37, 105, 157, 0.13), transparent 75%),
@@ -192,6 +206,21 @@
   /* Verlauf gefüllter Buttons (Equalizer-19-Muster), jeder Stopp ≥ 4,5:1 zu Weiß */
   --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  /* Hellgoldene Buttons: weiße Schrift mit 1 px Umriss --ds-btn-ink. Der Strich
+     (buttons-gold.css) ist 2 px breit und liegt per paint-order hinter der
+     Füllung, sichtbar bleibt 1 px außen. WCAG 2.2, Definition „contrast
+     ratio“, Note 5: ein schmaler Umriss zählt zum Buchstaben, gemessen wird
+     Umriss gegen Gold. */
+  --ds-btn-gold: #ecd6ae;
+  --ds-btn-gold-grad: linear-gradient(180deg, #f7e8c9 0%, #ecd6ae 50%, #dcba85 100%);
+  --ds-btn-gold-hover: #e0c290;
+  --ds-btn-gold-grad-hover: linear-gradient(180deg, #efdcb6 0%, #e0c290 50%, #d2a96b 100%);
+  --ds-btn-gold-pressed: #cc9e5c;
+  --ds-btn-ink: #2a1a04;
+  --ds-btn-border: #7a5218;
+  --ds-btn-text: #ffffff;
+  --ds-btn-focus-ring: 0 0 0 2px var(--ds-surface-0), 0 0 0 4px var(--ds-text);
+  --ds-btn-pressed-ring: inset 0 0 0 2px var(--ds-btn-ink);
   --ds-app-glow:
     radial-gradient(ellipse 72% 38% at 82% 4%, rgba(54, 135, 183, 0.075), transparent 75%),
     radial-gradient(ellipse 58% 38% at 5% 42%, rgba(75, 137, 169, 0.045), transparent 76%);
@@ -218,4 +247,5 @@
   --ds-success: #5fcf8a;
   --ds-warning: #e3b341;
   --ds-info: #6aaef5;
+  --ds-btn-text: #2a1a04;
 }
