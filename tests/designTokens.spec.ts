@@ -145,7 +145,7 @@ describe('partials.css', () => {
   it('gibt der SSI-Navigation wie im Playlist Generator eine Fläche aus den Tokens', () => {
     expect(css).toContain(':not(.global-nav)')
     expect(css).toMatch(/html body \.global-nav,[^{]*\{[^}]*--nav-bg: var\(--ds-surface-1\)/)
-    expect(css).toMatch(/\.global-nav-lang-btn\.active \{[^}]*var\(--ds-accent-fill\)/)
+    expect(css).not.toContain('.global-nav-lang-btn')
   })
 
   it('wird in main.css nach base.css importiert', () => {
@@ -200,15 +200,14 @@ describe('Button-Verlauf (Equalizer-19-Muster)', () => {
     }
   )
 
-  it('Primärbuttons, aktive Wiedergabe und Sprachauswahl nutzen den Verlauf, der Zähler bleibt flach', () => {
+  it('Primärbuttons und aktive Wiedergabe nutzen den Verlauf, der Zähler bleibt flach', () => {
     const gradRule = stage1.match(/([^{}]+)\{\s*background-image: var\(--ds-accent-fill-grad\);/)
     expect(gradRule?.[1]).toContain('.btn-primary')
     expect(gradRule?.[1]).toContain('.transport-btn--play.transport-btn--active')
     expect(gradRule?.[1]).not.toContain('.history-count')
     expect(stage1).toContain('background-image: var(--ds-accent-fill-grad-hover);')
+    // Sprachauswahl: zentral im Home-Partial (tests/navLangSwitcher.spec.ts)
     const partials = readFileSync(join(STYLES_DIR, 'partials.css'), 'utf8')
-    expect(partials).toContain(
-      'background: var(--ds-accent-fill) var(--ds-accent-fill-grad) !important;'
-    )
+    expect(partials).not.toContain('.global-nav-lang-btn')
   })
 })

@@ -158,8 +158,7 @@ html body .global-nav .global-nav-brand,
 html body .global-nav .global-nav-link,
 html body .global-nav .global-nav-dropdown-toggle,
 html body .global-nav .global-nav-dropdown-item,
-html body .global-nav .global-nav-theme-toggle,
-html body .global-nav .global-nav-lang-btn {
+html body .global-nav .global-nav-theme-toggle {
   color: var(--ds-text) !important;
 }
 
@@ -170,15 +169,7 @@ html body .global-nav .global-nav-dropdown-menu {
   box-shadow: var(--ds-shadow-overlay) !important;
 }
 
-/* Aktive Sprache wie der Primärbutton der App: dunkles Gold mit weißem Text. */
-html body .global-nav .global-nav-lang-btn.active {
-  background: var(--ds-accent-fill) var(--ds-accent-fill-grad) !important;
-  color: var(--ds-on-accent) !important;
-}
-
-html body .global-nav .global-nav-lang-btn.active:hover {
-  background: var(--ds-accent-fill-hover) var(--ds-accent-fill-grad-hover) !important;
-}
+/* Sprachumschalter (.global-nav-lang-*): nur zentral im Home-Partial gestylt (Hellgold). */
 
 html body .global-nav .global-nav-theme-toggle:hover {
   box-shadow: none !important;
