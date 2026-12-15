@@ -311,8 +311,8 @@ export default {
 
   // Landing-Page
   lp_eyebrow: 'Alarmton-Generator im Browser',
-  lp_title_line1: 'Kreieren Sie Ihren Alarm',
-  lp_title_line2: 'mit 12 Oszillatoren',
+  lp_title_line1: 'Eigene Alarm-, Signal- und Wecktöne',
+  lp_title_line2: 'mit bis zu 12 Oszillatoren erstellen',
   lp_subtitle: 'Alarmton erstellen – direkt im Browser, ohne Konto',
   lp_lead:
     'Wellenform wählen, Frequenz und Hüllkurve formen, Rhythmus festlegen und als WAV oder MP3 speichern. Alles läuft direkt im Browser, ohne Installation und ohne Konto.',
@@ -337,13 +337,13 @@ export default {
     'Vom einzelnen Piepton bis zur mehrstimmigen Sirene: Jeder Oszillator hat eigene Wellenform, Frequenz, Lautstärke, Panorama, Hüllkurve und Muster.',
   lp_feat_osc_title: '12 Oszillatoren',
   lp_feat_osc_desc:
-    'Sinus, Rechteck, Sägezahn, Dreieck, Puls und Orgel. Frequenz von 50 bis 2000 Hz, Lautstärke und Stereo-Panorama je Oszillator.',
+    'Sinus, Rechteck, Sägezahn, Dreieck, Puls und Orgel: vom weichen Sinus-Piepton bis zum schrillen Sägezahn-Alarm. Frequenz von 50 bis 2000 Hz, Lautstärke und Stereo-Panorama je Oszillator.',
   lp_feat_env_title: 'Hüllkurve und Rhythmus',
   lp_feat_env_desc:
-    'Attack, Decay, Sustain und Release formen jeden Ton. Ein Muster aus An- und Aus-Zeiten in Millisekunden gibt den Takt vor.',
+    'Attack, Decay, Sustain und Release bestimmen, wie hart ein Ton einsetzt und wie lange er ausklingt, etwa ein sanft anschwellender Weckton statt eines abrupten Schrecks. Ein Muster aus An- und Aus-Zeiten in Millisekunden gibt den Takt vor.',
   lp_feat_filter_title: 'Globaler Filter',
   lp_feat_filter_desc:
-    'Tiefpass, Hochpass, Bandpass oder Notch mit einstellbarer Frequenz und Güte färben den gesamten Klang.',
+    'Tiefpass, Hochpass, Bandpass oder Notch mit einstellbarer Frequenz und Güte färben den gesamten Klang: schrille Höhen abmildern oder den Ton dünn wie durch ein Telefon oder Funkgerät klingen lassen.',
   lp_feat_rec_title: 'Aufnahme und Export',
   lp_feat_rec_desc:
     'Live als WebM, OGG oder WAV aufnehmen und die Aufnahme anschließend in MP3 oder WAV umwandeln.',
@@ -362,6 +362,34 @@ export default {
   lp_step3_desc: 'Aufnehmen und als Datei herunterladen, zum Beispiel als Klingel- oder Weckton.',
   lp_final_title: 'Bereit für Ihren Alarmton?',
   lp_final_desc: 'Das Tool öffnet sich direkt im Browser. Keine Installation, kein Konto.',
+  lp_faq_title: 'Häufige Fragen aus der Praxis',
+  lp_faq_lead: 'Vom Aufnehmen bis zum Weckton auf dem Smartphone.',
+  lp_faq_rec_q: 'Warum wird der Ton live aufgenommen statt direkt als Datei berechnet?',
+  lp_faq_rec_a:
+    'Der Klang entsteht in Echtzeit: Bis zu 12 Oszillatoren mit eigener Hüllkurve und eigenem Rhythmusmuster laufen gleichzeitig, und Sie können sie während der Wiedergabe verändern. Der Rekorder zeichnet genau das Ausgangssignal auf, das Sie hören. Die Länge bestimmen Sie selbst: 30 Sekunden bis 5 Minuten, oder Sie beenden die Aufnahme früher, etwa nach 5 Sekunden für einen kurzen Signalton. Gespeichert wird je nach Browser als WebM, OGG oder WAV; danach lässt sich die Aufnahme in MP3 oder WAV umwandeln.',
+  lp_faq_phone_q: 'Wie verwende ich den Alarmton auf dem Smartphone (Android oder iPhone)?',
+  lp_faq_phone_a:
+    'Nehmen Sie den Ton auf und wandeln Sie ihn in MP3 oder WAV um. Android: Kopieren Sie die Datei im internen Speicher in den Ordner „Alarms“ (Wecker) oder „Ringtones“ (Klingeltöne); danach steht sie in der Uhr-App bzw. in den Toneinstellungen zur Auswahl. Ordner- und Menünamen unterscheiden sich je nach Hersteller. iPhone: Öffnen Sie die Datei in der kostenlosen Apple-App GarageBand, kürzen Sie sie auf höchstens 30 Sekunden und exportieren Sie sie über „Teilen“ > „Klingelton“. Danach finden Sie den Ton bei den Klingeltönen, auch in der Weckerauswahl der Uhr-App.',
+  lp_faq_freq_q: 'Welche Frequenz eignet sich für einen durchdringenden Weckton?',
+  lp_faq_freq_a:
+    'Das Gehör ist zwischen etwa 2000 und 5000 Hz am empfindlichsten. Im Bereich des Alarmtools (50 bis 2000 Hz) setzen sich deshalb Töne ab etwa 1000 Hz am besten durch; tiefe Töne geben kleine Lautsprecher, etwa im Smartphone, nur leise wieder. Rechteck und Sägezahn enthalten viele Obertöne über der Grundfrequenz und klingen dadurch eindringlicher als ein reiner Sinus. Zwei leicht versetzte Frequenzen erzeugen eine Schwebung: 880 und 884 Hz pulsieren viermal pro Sekunde, 880 und 920 Hz klingen rau und schnarrend. Stellen Sie die Lautstärke vor dem Abspielen niedrig ein, besonders mit Kopfhörern.',
+  lp_faq_save_q: 'Kann ich eigene Alarmtöne sichern und später weiterbearbeiten?',
+  lp_faq_save_a:
+    'Ja. Unter „Speicheroptionen“ sichert „Speichern“ den aktuellen Klang im Browser, „Laden“ holt ihn zurück; dafür gibt es einen Speicherplatz. Für mehrere eigene Alarmtöne nutzen Sie „Exportieren“: Die Einstellungen landen als JSON-Datei auf Ihrem Gerät und lassen sich mit „Importieren“ jederzeit wieder laden und anpassen. Auch die fertigen Presets laden Sie mit „Bearbeiten“ in den Editor.',
+  lp_tools_title: 'Weitere KodiniTools für Ihren Alarmton',
+  lp_tools_lead:
+    'Kostenlose Audio-Werkzeuge im Browser, mit denen Sie die Aufnahme weiterbearbeiten.',
+  lp_tool_normalizer_title: 'Audio-Normalizer',
+  lp_tool_normalizer_desc:
+    'Bringt den aufgenommenen Alarmton auf eine gleichmäßige, kräftige Lautstärke, ohne dass er übersteuert. Nach LUFS, RMS oder Spitzenpegel.',
+  lp_tool_cutter_title: 'Audio-Schneider',
+  lp_tool_cutter_desc:
+    'Schneidet Anfang und Ende der Live-Aufnahme millisekundengenau zu, zum Beispiel auf 30 Sekunden für einen iPhone-Klingelton. Mit Ein- und Ausblenden.',
+  lp_tool_converter_title: 'Audio-Konverter',
+  lp_tool_converter_desc:
+    'Wandelt den Ton in das Format um, das Ihr Gerät erwartet, etwa AAC, M4A, FLAC oder OPUS.',
+  lp_tool_link: 'Tool öffnen',
+  lp_tool_link_aria: 'öffnet in einem neuen Tab',
 
   // Live-Vorschau der Oszillatoren
   scope_title: 'Live-Vorschau',

@@ -165,7 +165,9 @@ describe('localizeIndexHtml', () => {
         expect(html.match(/<h1/g)).toHaveLength(1)
       }
     }
-    expect(PAGE_META.landing.de.h1).toBe('Kreieren Sie Ihren Alarm mit 12 Oszillatoren')
+    expect(PAGE_META.landing.de.h1).toBe(
+      'Eigene Alarm-, Signal- und Wecktöne mit bis zu 12 Oszillatoren erstellen'
+    )
     expect(PAGE_META.app.en.h1).toBe('Modern Alarm Tool')
   })
 

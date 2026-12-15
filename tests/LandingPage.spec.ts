@@ -30,7 +30,8 @@ describe('LandingPage', () => {
     const { wrapper } = await mountLanding()
     expect(wrapper.find('h1').text()).toContain('12 Oszillatoren')
     expect(wrapper.find('.lp-visual[role="img"]').attributes('aria-label')).toMatch(/Oszillator/)
-    expect(wrapper.findAll('.lp-feature')).toHaveLength(6)
+    expect(wrapper.findAll('#funktionen .lp-feature')).toHaveLength(6)
+    expect(wrapper.findAll('#kodinitools .lp-tool')).toHaveLength(3)
     expect(wrapper.findAll('.lp-step')).toHaveLength(3)
     expect(wrapper.text()).not.toMatch(/\blp_[a-z0-9_]+/)
   })
@@ -51,6 +52,34 @@ describe('LandingPage', () => {
     expect(values).toEqual([String(OSCILLATOR_COUNT), '6', String(PRESETS.length), '0'])
   })
 
+  it('zeigt die vier Praxis-FAQs als aufklappbare Fragen', async () => {
+    const { wrapper } = await mountLanding()
+    const items = wrapper.findAll('#faq details.faq-item')
+    expect(items).toHaveLength(4)
+    for (const item of items) {
+      expect(item.find('summary').text().length).toBeGreaterThan(10)
+      expect(item.find('.faq-answer').text().length).toBeGreaterThan(40)
+    }
+    expect(wrapper.find('#faq').text()).not.toMatch(/\blp_faq_/)
+  })
+
+  it('verlinkt Normalizer, Schneider und Konverter, im Englischen mit ?lang=en', async () => {
+    const { wrapper } = await mountLanding()
+    const hrefs = () => wrapper.findAll('#kodinitools a').map((a) => a.attributes('href'))
+    expect(hrefs()).toEqual([
+      'https://kodinitools.com/audionormalisierer/',
+      'https://kodinitools.com/audio-cutter/',
+      'https://kodinitools.com/audiokonverter/',
+    ])
+    for (const a of wrapper.findAll('#kodinitools a')) {
+      expect(a.attributes('target')).toBe('_blank')
+      expect(a.attributes('rel')).toContain('noopener')
+    }
+    useAlarmStore().setLanguage('en')
+    await flushPromises()
+    expect(hrefs().every((h) => h?.endsWith('/?lang=en'))).toBe(true)
+  })
+
   it('führt mit dem Start-Button zur App', async () => {
     const { wrapper, router } = await mountLanding()
     const cta = wrapper.find('a.btn-primary')
@@ -64,7 +93,7 @@ describe('LandingPage', () => {
     const { wrapper } = await mountLanding()
     useAlarmStore().setLanguage('en')
     await flushPromises()
-    expect(wrapper.find('h1').text()).toContain('12 oscillators')
+    expect(wrapper.find('h1').text()).toContain('up to 12 oscillators')
     expect(wrapper.find('a.btn-primary').text()).toContain('Create alarm sound')
   })
 })
