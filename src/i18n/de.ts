@@ -308,9 +308,9 @@ export default {
 
   // Landing-Page
   lp_eyebrow: 'Alarmton-Generator im Browser',
-  lp_title_line1: 'Eigene Alarm-, Signal- und Wecktöne',
-  lp_title_line2: 'mit bis zu 12 Oszillatoren erstellen',
-  lp_subtitle: 'Alarmton erstellen – direkt im Browser, ohne Konto',
+  lp_title_line1: 'Erstelle eigene Alarmtöne',
+  lp_title_line2: 'mit bis zu 12 Oszillatoren',
+  lp_subtitle: 'Für Weckton, Klingelton oder Signalton – direkt im Browser',
   lp_lead:
     'Wellenform wählen, Frequenz und Hüllkurve formen, Rhythmus festlegen und als WAV oder MP3 speichern. Alles läuft direkt in deinem Browser, ohne Installation und ohne Konto.',
   lp_cta_start: 'Alarmton erstellen',
