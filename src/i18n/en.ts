@@ -309,9 +309,9 @@ export default {
 
   // Landing page
   lp_eyebrow: 'Alarm sound generator in your browser',
-  lp_title_line1: 'Create your own alarm, signal and wake-up tones',
+  lp_title_line1: 'Create your own alarm sounds',
   lp_title_line2: 'with up to 12 oscillators',
-  lp_subtitle: 'Create alarm sounds – right in your browser, no account',
+  lp_subtitle: 'For wake-up tones, ringtones or signals – right in your browser',
   lp_lead:
     'Pick a waveform, shape frequency and envelope, set the rhythm and save as WAV or MP3. Everything runs right in your browser, with no installation and no account.',
   lp_cta_start: 'Create alarm sound',
