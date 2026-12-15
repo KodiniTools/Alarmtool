@@ -87,10 +87,6 @@
   gap: var(--ds-space-2);
 }
 
-.lp-trust .fa-check {
-  color: var(--ds-success);
-}
-
 /* ─── Hero-Bild: leuchtender Visualizer (dunkle Insel) ────────── */
 
 .lp-visual {
@@ -118,10 +114,6 @@
   margin-right: auto;
   font-size: var(--ds-text-md);
   font-weight: var(--ds-weight-semibold);
-}
-
-.lp-visual__title .fas {
-  color: var(--ds-warning);
 }
 
 .lp-visual__status {
@@ -343,18 +335,6 @@
   border: var(--ds-border-width) solid var(--ds-border);
   border-radius: var(--ds-radius-lg);
   background: var(--ds-surface-1);
-}
-
-.lp-feature__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--ds-control-lg);
-  height: var(--ds-control-lg);
-  margin-bottom: var(--ds-space-4);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-accent-soft);
-  color: var(--ds-accent);
 }
 
 .lp-feature h3,
