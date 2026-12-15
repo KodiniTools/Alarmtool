@@ -12,7 +12,7 @@
         <p class="lp-lead">{{ t('lp_lead') }}</p>
         <div class="lp-actions">
           <UiButton :to="PAGE_PATHS.app" variant="primary" class="lp-cta">
-            {{ t('lp_cta_start') }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            {{ t('lp_cta_start') }}
           </UiButton>
           <UiButton :to="{ hash: '#funktionen' }" class="lp-cta">
             {{ t('lp_cta_learn') }}
@@ -20,7 +20,6 @@
         </div>
         <ul class="lp-trust">
           <li v-for="key in TRUST" :key="key">
-            <i class="fas fa-check" aria-hidden="true"></i>
             {{ t(`lp_trust_${key}`) }}
           </li>
         </ul>

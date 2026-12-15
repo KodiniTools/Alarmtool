@@ -80,6 +80,13 @@ describe('LandingPage', () => {
     expect(hrefs().every((h) => h?.endsWith('/?lang=en'))).toBe(true)
   })
 
+  it('verwendet keine Icon-Schrift und keine Emojis', async () => {
+    const { wrapper } = await mountLanding()
+    expect(wrapper.findAll('i')).toHaveLength(0)
+    expect(wrapper.html()).not.toMatch(/\bfa-|\bfas\b/)
+    expect(wrapper.text()).not.toMatch(/\p{Extended_Pictographic}/u)
+  })
+
   it('führt mit dem Start-Button zur App', async () => {
     const { wrapper, router } = await mountLanding()
     const cta = wrapper.find('a.btn-primary')

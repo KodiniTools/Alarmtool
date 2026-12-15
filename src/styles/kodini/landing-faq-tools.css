@@ -60,8 +60,26 @@ body .landing-page .lp-tool__link:focus-visible {
   box-shadow: var(--ds-focus-ring);
 }
 
-body .landing-page .lp-tool__link i {
-  font-size: var(--ds-text-xs);
+/* Auf-/Zu-Zeichen der FAQ als CSS-Winkel (keine Icon-Schrift auf der Landingpage) */
+body .landing-page .lp-faq__marker {
+  flex-shrink: 0;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.15em;
+  border-right: 2px solid var(--ds-text-3);
+  border-bottom: 2px solid var(--ds-text-3);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--ds-duration) var(--ds-ease);
+}
+
+body .landing-page .lp-faq .faq-item[open] .lp-faq__marker {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .landing-page .lp-faq__marker {
+    transition: none;
+  }
 }
 
 /* Auf die Werkzeuge folgt der Abschluss-Block: kein doppelter Abstand */

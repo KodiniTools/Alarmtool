@@ -6,7 +6,6 @@
     -->
     <div class="lp-visual__head" aria-hidden="true">
       <span class="lp-visual__title">
-        <i class="fas fa-wave-square"></i>
         {{ t('lp_visual_title') }}
       </span>
       <span class="lp-visual__status">

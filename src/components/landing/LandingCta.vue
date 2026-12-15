@@ -5,7 +5,7 @@
         <h2>{{ t('lp_final_title') }}</h2>
         <p>{{ t('lp_final_desc') }}</p>
         <UiButton :to="PAGE_PATHS.app" variant="primary" class="lp-cta">
-          {{ t('lp_cta_start') }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          {{ t('lp_cta_start') }}
         </UiButton>
       </div>
     </div>

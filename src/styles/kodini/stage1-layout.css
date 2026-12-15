@@ -168,10 +168,6 @@ body .landing-page .lp-visual__head {
   background: color-mix(in srgb, var(--ds-surface-1) 91%, var(--ds-tint) 9%);
 }
 
-body .landing-page .lp-visual__title .fas {
-  color: var(--ds-accent);
-}
-
 body .landing-page .lp-hero .lp-visual__body {
   grid-template-columns: 200px minmax(0, 1fr);
 }
@@ -268,13 +264,6 @@ body .landing-page :is(.lp-feature, .lp-step) {
 
 body .landing-page :is(.lp-feature, .lp-step):hover {
   border-color: var(--ds-border-strong);
-}
-
-body .landing-page .lp-feature__icon {
-  margin-bottom: var(--ds-space-3);
-  background: var(--ds-surface-2);
-  color: var(--ds-heading-accent);
-  font-size: var(--ds-text-xl);
 }
 
 body .landing-page .lp-step__num {

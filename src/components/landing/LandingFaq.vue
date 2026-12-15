@@ -10,7 +10,7 @@
         <details v-for="key in QUESTIONS" :key="key" class="faq-item">
           <summary class="faq-question">
             <span>{{ t(`lp_faq_${key}_q`) }}</span>
-            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            <span class="lp-faq__marker" aria-hidden="true"></span>
           </summary>
           <p class="faq-answer">{{ t(`lp_faq_${key}_a`) }}</p>
         </details>
