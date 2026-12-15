@@ -4,6 +4,8 @@
     <LandingFacts />
     <LandingFeatures />
     <LandingSteps />
+    <LandingFaq />
+    <LandingTools />
     <LandingCta />
   </div>
 </template>
@@ -14,5 +16,7 @@
   import LandingFacts from '@/components/landing/LandingFacts.vue'
   import LandingFeatures from '@/components/landing/LandingFeatures.vue'
   import LandingSteps from '@/components/landing/LandingSteps.vue'
+  import LandingFaq from '@/components/landing/LandingFaq.vue'
+  import LandingTools from '@/components/landing/LandingTools.vue'
   import LandingCta from '@/components/landing/LandingCta.vue'
 </script>
