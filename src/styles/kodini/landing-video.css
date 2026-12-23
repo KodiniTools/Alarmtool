@@ -1,0 +1,137 @@
+/*
+ * Landingpage: Tutorial-Video (LandingVideo.vue) zwischen Funktionen und Schritten.
+ * Vorschaubild mit Abspiel-Knopf; der YouTube-Player wird erst nach dem Klick geladen.
+ */
+
+/* Video und Schritte liegen beide auf dem Seitenhintergrund: kein doppelter Abstand */
+body .landing-page .lp-section.lp-video + .lp-section--alt {
+  padding-top: 0;
+}
+
+body .landing-page .lp-video__frame {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-1);
+  box-shadow: var(--ds-shadow-overlay);
+}
+
+body .landing-page .lp-video__player,
+body .landing-page .lp-video__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+body .landing-page .lp-video__poster {
+  display: block;
+  padding: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+body .landing-page .lp-video__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Goldener Kreis mit CSS-Dreieck (keine Icon-Schrift auf der Landingpage) */
+body .landing-page .lp-video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--ds-accent-fill-grad);
+  box-shadow: var(--ds-shadow-overlay);
+  transform: translate(-50%, -50%);
+  transition: background var(--ds-duration) var(--ds-ease);
+}
+
+body .landing-page .lp-video__play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  border-style: solid;
+  border-width: 14px 0 14px 22px;
+  border-color: transparent transparent transparent var(--ds-on-accent);
+  transform: translate(-50%, -50%);
+}
+
+body .landing-page .lp-video__label {
+  position: absolute;
+  bottom: var(--ds-space-4);
+  left: 50%;
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  background: color-mix(in srgb, var(--ds-surface-0) 85%, transparent);
+  color: var(--ds-text);
+  font-size: var(--ds-text-sm);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+body .landing-page .lp-video__poster:hover .lp-video__play {
+  background: var(--ds-accent-fill-grad-hover);
+}
+
+body .landing-page .lp-video__poster:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--ds-accent);
+}
+
+body .landing-page .lp-video__poster:focus-visible .lp-video__play {
+  box-shadow: var(--ds-focus-ring);
+}
+
+body .landing-page .lp-video__note {
+  max-width: 860px;
+  margin: var(--ds-space-3) auto 0;
+  color: var(--ds-text-3);
+  font-size: var(--ds-text-sm);
+  text-align: center;
+}
+
+body .landing-page .lp-video__note a {
+  color: var(--ds-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+body .landing-page .lp-video__note a:focus-visible {
+  outline: none;
+  border-radius: var(--ds-radius-sm);
+  box-shadow: var(--ds-focus-ring);
+}
+
+#video {
+  scroll-margin-top: var(--ds-space-16);
+}
+
+@media (max-width: 600px) {
+  body .landing-page .lp-video__play {
+    width: 60px;
+    height: 60px;
+  }
+
+  body .landing-page .lp-video__play::after {
+    border-width: 11px 0 11px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .landing-page .lp-video__play {
+    transition: none;
+  }
+}

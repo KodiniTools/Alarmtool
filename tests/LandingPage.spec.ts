@@ -52,6 +52,28 @@ describe('LandingPage', () => {
     expect(values).toEqual([String(OSCILLATOR_COUNT), '6', String(PRESETS.length), '0'])
   })
 
+  it('lädt das Tutorial-Video erst nach dem Klick über youtube-nocookie', async () => {
+    const { wrapper } = await mountLanding()
+    const section = wrapper.find('#video')
+    expect(section.exists()).toBe(true)
+    // Reihenfolge: direkt nach den Funktionen, vor den Schritten
+    const ids = wrapper.findAll('section').map((s) => s.attributes('id') ?? s.classes().join(' '))
+    expect(ids.indexOf('video')).toBe(ids.indexOf('funktionen') + 1)
+    expect(section.find('iframe').exists()).toBe(false)
+    const poster = section.find('button.lp-video__poster')
+    expect(poster.text()).toBe('Video abspielen')
+    expect(poster.find('img').attributes('src')).toBe(
+      '/alarmtool/video/alarmtool-tutorial-1280.webp'
+    )
+    await poster.trigger('click')
+    const src = section.find('iframe').attributes('src')
+    expect(src).toBe('https://www.youtube-nocookie.com/embed/Mb5xO_0wPFs?autoplay=1&rel=0')
+    expect(section.find('iframe').attributes('title')).toBeTruthy()
+    const link = section.find('.lp-video__note a')
+    expect(link.attributes('href')).toBe('https://www.youtube.com/watch?v=Mb5xO_0wPFs')
+    expect(link.attributes('rel')).toContain('noopener')
+  })
+
   it('zeigt die vier Praxis-FAQs als aufklappbare Fragen', async () => {
     const { wrapper } = await mountLanding()
     const items = wrapper.findAll('#faq details.faq-item')

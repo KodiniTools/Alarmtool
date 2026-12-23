@@ -350,6 +350,12 @@ export default {
   lp_feat_history_title: 'Rückgängig und Speichern',
   lp_feat_history_desc:
     'Mach Änderungen rückgängig, speichere deine Einstellungen im Browser oder exportiere und importiere sie als Datei.',
+  lp_video_title: 'Das Alarmtool im Video',
+  lp_video_lead: 'Im Tutorial siehst du, wie du mit dem Alarmtool einen eigenen Alarmton baust.',
+  lp_video_play: 'Video abspielen',
+  lp_video_privacy:
+    'Das Video wird erst nach dem Klick von YouTube geladen; dabei überträgt dein Browser Daten an YouTube (Google).',
+  lp_video_youtube: 'Auf YouTube ansehen',
   lp_steps_title: 'In drei Schritten zum Alarmton',
   lp_step1_title: 'Starten',
   lp_step1_desc: 'Nimm ein Preset als Ausgangspunkt oder fang mit einem leeren Oszillator an.',

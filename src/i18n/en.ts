@@ -350,6 +350,12 @@ export default {
   lp_feat_history_title: 'Undo and save',
   lp_feat_history_desc:
     'Undo changes, save settings in your browser or export and import them as a file.',
+  lp_video_title: 'The Alarmtool on video',
+  lp_video_lead: 'The tutorial shows you how to build your own alarm sound with the Alarmtool.',
+  lp_video_play: 'Play video',
+  lp_video_privacy:
+    'The video only loads from YouTube after you click; your browser then sends data to YouTube (Google).',
+  lp_video_youtube: 'Watch on YouTube',
   lp_steps_title: 'Three steps to your alarm sound',
   lp_step1_title: 'Start',
   lp_step1_desc: 'Pick a preset as a starting point or begin with an empty oscillator.',
