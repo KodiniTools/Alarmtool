@@ -22,6 +22,7 @@
 @import './kodini/stage3-controls.css';
 @import './kodini/stage4-tool.css';
 @import './kodini/landing-faq-tools.css';
+@import './kodini/landing-video.css';
 
 /* Hellgoldene Buttons in beiden Themes (WCAG 2.2 AA) */
 @import './kodini/buttons-gold.css';
